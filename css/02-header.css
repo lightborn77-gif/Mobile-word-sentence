@@ -1,0 +1,198 @@
+/* 헤더·모드 탭·컨트롤 바. 파일 순서가 곧 캐스케이드 순서라 index.html의 link 순서를 바꾸지 말 것. */
+/* ============================================================
+   Header (슬림 + 인디고)
+   ============================================================ */
+.header {
+    position: sticky;
+    top: var(--storage-warn-h, 0px); /* 저장소 경고줄(.storage-warn-bar)이 떠 있으면 그 아래에 붙는다 */
+    background: var(--ui-header-bg);
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--ui-header-border);
+    box-shadow: var(--ui-header-shadow);
+    z-index: 100;
+}
+
+.header-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: -0.2px;
+}
+
+/* 헤더 타이틀에 인디고 포인트 */
+.header-title::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--accent-color);
+    border-radius: 2px;
+    margin-right: 8px;
+    vertical-align: middle;
+    margin-bottom: 1px;
+}
+
+.header-icons { display: flex; gap: 5px; flex-shrink: 0; }
+/* ⋯ 버튼으로 펼치는 빠른 설정(괄호 토글/언어/다크모드/통계). 같은 헤더 줄 안에서 펼쳐진다
+   (js/ui_bindings.js의 bindHeaderTray()가 .header에 tray-open을 붙인다). 제목은 자리가 모자랄 때(좁은 폰,
+   아래 미디어 쿼리)만 줄인다 — 넓은 화면에서는 제목과 버튼이 함께 들어가므로 줄일 이유가 없다.
+   [hidden]이 display:flex에 지지 않도록 아래에 명시한다. */
+.header-tray {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap; /* 좁은 폰에서 버튼이 화면 밖으로 밀리지 않게 */
+    gap: 4px;
+    margin-right: 5px;
+}
+.header-tray[hidden] { display: none; }
+.header-tray .icon-btn { flex: none; } /* 자리가 모자라면 버튼을 찌그러뜨리지 않고 다음 줄로 */
+.header-tray .icon-btn { width: 40px; min-width: 40px; }
+/* 제목(약 140px) + 펼침 줄(약 260px) + ⋯/⚙️(약 75px) + 여백이 한 줄에 다 들어가는 폭은 대략 510px 이상이다.
+   그보다 좁을 때만 펼친 동안 제목을 줄인다: "📚 w&s"로, 그것도 안 들어가는 360px 이하에서는 📚만 남긴다
+   (제목을 통째로 숨기면 어느 앱인지 안 보여서). 펼침 줄 버튼도 400px 이하에서는 34px로 줄여 들어가게 한다. */
+.ht-short { display: none; }
+@media (max-width: 520px) {
+    .header.tray-open .ht-full { display: none; }
+    .header.tray-open .ht-short { display: inline; }
+}
+@media (max-width: 400px) {
+    .header-tray { gap: 3px; }
+    .header-tray .icon-btn { width: 34px; min-width: 34px; }
+}
+@media (max-width: 360px) {
+    .header.tray-open .ht-short { display: none; }
+}
+
+/* 헤더 한 줄 메시지(js/ui_bindings.js의 bindHeaderMessage, core/js/header_message_common.js). 제목을 누르면 입력창이
+   열리고, 저장된 메시지를 "제목 대신 보이기"로 켜 두면 .has-msg가 붙어 제목 글자 대신 메시지가 나온다(길면 …으로
+   줄임 — .header-title이 이미 한 줄 말줄임이다). 좁은 폰에서 ⋯ 펼침 줄이 열리면 자리가 모자라 📚만 남긴다. */
+.header-title { cursor: pointer; }
+.ht-msg { display: none; }
+.header-title.has-msg .ht-full,
+.header-title.has-msg .ht-short { display: none !important; }
+.header-title.has-msg .ht-msg { display: inline; }
+@media (max-width: 520px) {
+    .header.tray-open .header-title.has-msg .ht-msg { display: none; }
+}
+#headerMoreBtn[aria-expanded="true"] { background: var(--accent-color); color: var(--on-accent); border-color: var(--accent-color); }
+/* 좁은 폰에서 제목이 먼저 줄어들게(말줄임) — 설정 ⚙️ 같은 아이콘이 잘리는 것보다 낫다.
+   헤더가 화면보다 넓으면 페이지 전체가 넓어져 fixed 하단 바 오른쪽도 같이 잘리므로 여기서 막는다. */
+.header-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 400px) {
+    .header { padding: 10px 10px; }
+    .header-title { font-size: 14px; }
+    .header-title::before { margin-right: 6px; }
+    .header-icons { gap: 3px; }
+    .header-icons .icon-btn { min-width: 36px; width: 36px; }
+}
+
+.icon-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    width: 34px;
+    height: 34px;
+    border-radius: var(--ui-button-radius);
+    font-size: 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition);
+    color: var(--text-secondary);
+}
+.icon-btn:active { background: var(--accent-light); color: var(--accent-color); transform: scale(0.93); }
+.icon-btn.on { background: var(--accent-color); color: var(--on-accent); border-color: var(--accent-color); }
+
+/* ============================================================
+   Mode Selector (가로 탭)
+   ============================================================ */
+.mode-selector {
+    padding: 8px 14px;
+    display: flex;
+    gap: 6px;
+}
+
+.mode-btn {
+    flex: 1;
+    padding: 8px 4px;
+    background: var(--bg-secondary);
+    border: 1.5px solid var(--border-color-2);
+    border-radius: var(--ui-tab-radius);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    color: var(--text-secondary);
+    font-family: 'Outfit', sans-serif;
+    min-height: 52px;
+}
+.mode-btn.active {
+    background: var(--accent-color);
+    color: var(--on-accent);
+    border-color: var(--accent-color);
+    box-shadow: 0 3px 12px rgba(var(--accent-shadow-rgb),0.28);
+}
+.mode-btn:active { transform: scale(0.95); }
+.mode-icon { font-size: 18px; line-height: 1; }
+
+/* ============================================================
+   Control Bar
+   ============================================================ */
+.control-bar {
+    padding: 8px 14px;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+.control-bar::-webkit-scrollbar { display: none; }
+
+.control-chip {
+    padding: 6px 13px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color-2);
+    border-radius: var(--ui-chip-radius);
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+    color: var(--text-secondary);
+    transition: all var(--transition);
+    font-family: 'Outfit', sans-serif;
+}
+.srs-off-note {
+    display: block;
+    width: 100%;
+    padding: 8px 14px;
+    font: inherit;
+    font-size: 13px;
+    text-align: center;
+    color: var(--text-secondary);
+    background: var(--bg-tertiary);
+    border: 0;
+    border-bottom: 1px solid var(--border-color);
+    cursor: pointer;
+}
+.control-chip:focus-visible {
+    outline: 2px solid var(--ui-focus-ring);
+    outline-offset: 2px;
+}
+.control-chip.primary {
+    background: var(--accent-color);
+    color: var(--on-accent);
+    border-color: var(--accent-color);
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(var(--accent-shadow-rgb),0.22);
+}
+

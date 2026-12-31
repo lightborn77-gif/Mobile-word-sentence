@@ -1,0 +1,52 @@
+/* 진행 바와 하단 내비. 파일 순서가 곧 캐스케이드 순서라 index.html의 link 순서를 바꾸지 말 것. */
+/* ============================================================
+   Progress Bar
+   ============================================================ */
+.progress-bar {
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%;
+    height: var(--ui-progress-height);
+    background: var(--ui-progress-bg);
+    border-radius: 0 0 var(--ui-card-radius) var(--ui-card-radius);
+    overflow: hidden;
+}
+.progress-fill {
+    height: 100%;
+    background: var(--ui-progress-fill);
+    width: 0%;
+    transition: width 0.3s;
+}
+
+/* ============================================================
+   Bottom Nav
+   ============================================================ */
+.bottom-nav {
+    position: fixed;
+    /* --kb-inset은 js/viewport_keyboard.js가 가상 키보드가 열렸을 때(visualViewport
+       기준) 갱신한다 — 평소(키보드 안 열림)엔 0이라 bottom:0 그대로다. */
+    bottom: var(--kb-inset, 0px); left: 0; right: 0;
+    background: var(--bg-secondary);
+    padding: 7px 7px calc(7px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--border-color);
+    box-shadow: var(--ui-nav-shadow);
+    display: flex;
+    justify-content: space-around;
+    z-index: 100;
+}
+
+.nav-btn {
+    flex: 1;
+    padding: 7px;
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: all 0.18s;
+    color: var(--text-secondary);
+}
+.nav-btn:active { background: var(--accent-light); transform: scale(0.9); }
+/* 재생 버튼만 동그라미 테두리로 감싸 옆의 다음(▶) 버튼과 구분한다(글자는 JS가 ▶/⏸로 바꾸므로 모양만 CSS로). */
+#playPauseBtn { flex: 0 0 46px; height: 46px; align-self: center; padding: 0; border: 2px solid var(--text-secondary); border-radius: 50%; }
+

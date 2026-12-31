@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <!-- 모든 버튼/칩은 data-bind 속성으로 js/ui_bindings.js에서 addEventListener로
+         연결된다. HTML에 inline onclick·onchange·oninput은 쓰지 않는다
+         (select/range 입력도 포함해 전부 addEventListener 방식). -->
+    <!-- ============================================
+         📱 메타 정보 및 설정
+         ============================================ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#ffffff" id="themeColorMeta">
+    <!-- data: URI로 직접 박아 둔다 — 폰용 단일 파일 빌드(tools/build-single-file.js)가
+         상대경로 src/href를 전부 인라인해야만 통과시키는데, 그 스크립트는 <script>/
+         <link rel="stylesheet">만 인라인한다. 그림은 icons/apple-touch-icon.png(180x180)이고, 그 원본은
+         icons/app-icon.svg다 — SVG를 고치면 PNG로 다시 찍은 뒤 base64로 바꿔 여기 넣을 것. -->
+    <link rel="apple-touch-icon" href="data:image/png;base64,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">
+    <link rel="icon" id="faviconLink" type="image/png">
+    <script>(function(){var a=document.querySelector('link[rel="apple-touch-icon"]'),i=document.getElementById("faviconLink");if(a&&i)i.href=a.href;
+var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap';document.head.appendChild(l);})();</script>
+    <title>word&amp;sentence</title>
+    <link rel="stylesheet" href="css/01-base.css">
+    <link rel="stylesheet" href="css/02-header.css">
+    <link rel="stylesheet" href="css/03-card.css">
+    <link rel="stylesheet" href="css/04-quiz.css">
+    <link rel="stylesheet" href="css/05-bars.css">
+    <link rel="stylesheet" href="css/06-popups.css">
+    <link rel="stylesheet" href="css/07-stats.css">
+    <link rel="stylesheet" href="css/08-controls.css">
+    <link rel="stylesheet" href="css/09-misc.css">
+    <link rel="stylesheet" href="css/10-fixed-shapes.css">
+    <link rel="stylesheet" href="css/11-themes-minimal.css">
+    <link rel="stylesheet" href="css/11-themes-soft-study.css">
+    <link rel="stylesheet" href="css/11-themes-modern-card.css">
+    <link rel="stylesheet" href="css/11-themes-professional.css">
+</head>
+
+<body data-ui-lang="ko">
+    <!-- 헤더 -->
+    <div class="header">
+        <!-- 제목은 평소 전체(.ht-full)로 보이고, 좁은 폰에서 ⋯ 펼침 줄이 열리면 자리가 모자라 줄여서(.ht-short
+             "w&s", 더 좁으면 📚만) 보인다 — css/02-header.css의 .header-tray 주석 참고. -->
+        <!-- 제목을 누르면 한 줄 메시지 입력창(#headerMessagePopup)이 열린다. 저장된 메시지가 있고 "제목 대신
+             보이기"가 켜져 있으면 .ht-msg가 제목 글자를 대신 보인다(js/ui_bindings.js의 bindHeaderMessage). -->
+        <div class="header-title" id="headerTitle" role="button" tabindex="0" aria-label="한 줄 메시지 설정" data-i18n-aria="ariaMessageSet">📚<span
+                class="ht-full"> word&amp;sentence</span><span class="ht-short"> w&amp;s</span><span class="ht-msg"></span></div>
+        <!-- 평소 헤더에는 제목 + ⋯(더보기)와 ⚙️(메뉴)만 보인다. ⋯를 누르면 같은 줄에서 괄호 토글/언어/다크모드/
+             통계 버튼(#headerTray)이 펼쳐지고(좁은 폰에서는 자리가 모자라 제목을 줄여 보여 준다 — css/02-header.css의
+             .header-tray 주석 참고), 그중 하나를 누르면 실행되면서 다시 접힌다 — 좁은 폰에서 아이콘 6개가 늘
+             자리를 차지하면 제목이 잘린다.
+             버튼 id/data-bind는 펼침 줄 안에서도 그대로라 그 버튼을 참조하는 코드(테마, 괄호 토글 표시, 번역 등)가 그대로 동작한다.
+             펼침/닫힘은 js/ui_bindings.js의 bindHeaderTray()가 맡는다. -->
+        <div class="header-tray" id="headerTray" role="group" aria-label="빠른 설정" data-i18n-aria="ariaQuickSettings" hidden>
+            <button class="icon-btn on" id="ttsSkipParenBtn" data-bind="toggle-tts-skip-paren"
+                title="괄호 안 내용 읽지 않기" data-i18n-title="ariaSkipParenRead" aria-label="괄호 안 내용 읽지 않기" data-i18n-aria="ariaSkipParenRead">🔇()</button>
+            <button class="icon-btn" id="hideParenBtn" data-bind="toggle-hide-paren"
+                title="괄호 안 내용도 화면에 보임 (클릭하면 숨기기로 전환)" aria-label="괄호 안 내용 화면 표시 전환" data-i18n-aria="ariaHideParenToggle">🔍()</button>
+            <button class="icon-btn" id="posTagBtn" data-bind="toggle-pos-tag" aria-pressed="false"
+                title="품사 보기" aria-label="품사 보기">🏷️</button>
+            <button class="icon-btn" id="cardExtraBtn" data-bind="toggle-card-extra" aria-pressed="false"
+                title="파생어·예문 펼치기" aria-label="파생어·예문 펼치기">📝</button>
+            <button class="icon-btn" id="dictBubbleBtn" data-bind="toggle-dict-bubble" aria-pressed="false"
+                title="사전 말풍선" aria-label="사전 말풍선">📘</button>
+            <button class="icon-btn" id="langToggleBtn" data-bind="toggle-language"
+                title="언어 전환" data-i18n-title="ariaLangToggle" aria-label="언어 전환" data-i18n-aria="ariaLangToggle">🌐</button>
+            <button class="icon-btn" id="themeBtn" data-bind="toggle-dark-mode"
+                title="다크 모드 전환" data-i18n-title="ariaDarkToggle" aria-label="다크 모드 전환" data-i18n-aria="ariaDarkToggle">🌙</button>
+            <button class="icon-btn" id="statsOpenBtn" data-bind="show-stats-modal"
+                title="통계 보기" data-i18n-title="ariaStats" aria-label="통계 보기" data-i18n-aria="ariaStats">📊</button>
+        </div>
+        <div class="header-icons">
+            <button class="icon-btn" id="headerMoreBtn" aria-label="더보기" data-i18n-aria="ariaMore" aria-haspopup="true"
+                aria-expanded="false" aria-controls="headerTray" title="더보기" data-i18n-title="ariaMore">⋯</button>
+            <button class="icon-btn" id="menuOpenBtn" data-bind="show-menu"
+                title="메뉴 열기" data-i18n-title="ariaMenuOpen" aria-label="메뉴 열기" data-i18n-aria="ariaMenuOpen">⚙️</button>
+        </div>
+    </div>
+
+    <!-- 모드 선택 (가로 탭) -->
+    <div class="mode-selector" id="modeSelector">
+        <button class="mode-btn active" data-mode="study">
+            <div class="mode-icon">📖</div>
+            <div id="modeStudyText"><span class="lang-kr">깜박이</span><span class="lang-en">Flashcard</span></div>
+        </button>
+        <button class="mode-btn" data-mode="quiz">
+            <div class="mode-icon">✍️</div>
+            <div id="modeQuizText"><span class="lang-kr">퀴즈</span><span class="lang-en">Quiz</span></div>
+        </button>
+        <button class="mode-btn" data-mode="srs">
+            <div class="mode-icon">🔄</div>
+            <div id="modeSRSText"><span class="lang-kr">SRS</span><span class="lang-en">SRS</span></div>
+        </button>
+        <button class="mode-btn" data-mode="dialog">
+            <div class="mode-icon">💬</div>
+            <div id="modeDialogText"><span class="lang-kr">회화</span><span class="lang-en">Dialog</span></div>
+        </button>
+    </div>
+
+    <!-- 컨트롤 바 (깜박이) -->
+    <div class="control-bar" id="studyControls">
+        <div class="control-chip" data-bind="show-range-popup">📍 <span id="rangeText">1-300</span></div>
+        <div class="control-chip" data-bind="show-speed-popup">⚡ <span id="speedText">보통</span></div>
+        <div class="control-chip" data-bind="show-tts-settings-popup"><span id="ttsSettingsChipStudy">🎤 <span
+                    class="lang-kr">음성 설정</span><span class="lang-en">Voice</span></span></div>
+        <div class="control-chip" data-bind="show-size-popup">🔤 <span id="sizeText">48px</span></div>
+        <div class="control-chip" data-bind="show-reading-popup"><span id="readingChip">🎓 <span
+                    class="lang-kr">독해영작</span><span class="lang-en">Reading</span></span></div>
+        <div class="control-chip" data-bind="show-filter-popup"><span id="filterChip1">🎚️ <span
+                    class="lang-kr">필터</span><span class="lang-en">Filter</span></span></div>
+        <div class="control-chip" data-bind="show-vocab-search"><span id="vocabSearchChip1">🔍 <span
+                    class="lang-kr">단어검색</span><span class="lang-en">Word Search</span></span></div>
+        <div class="control-chip" id="studyShuffleChip" data-bind="toggle-study-shuffle">🔀 <span
+                    class="lang-kr">랜덤재생</span><span class="lang-en">Shuffle</span></div>
+    </div>
+
+    <!-- 컨트롤 바 (퀴즈) -->
+    <div class="control-bar" id="quizControls" style="display: none;">
+        <div class="control-chip" data-bind="show-range-popup">📍 <span id="rangeText2">1-300</span></div>
+        <div class="control-chip quiz-count-chip">
+            <button class="quiz-count-btn" data-bind="adjust-quiz-count-minus" aria-label="문제 수 줄이기" data-i18n-aria="ariaQuizCountMinus">➖</button>
+            <span id="quizCountText">20<span id="problemsText"><span class="lang-kr">문제</span><span
+                        class="lang-en">Q</span></span></span>
+            <button class="quiz-count-btn" data-bind="adjust-quiz-count-plus" aria-label="문제 수 늘리기" data-i18n-aria="ariaQuizCountPlus">➕</button>
+        </div>
+        <div class="control-chip" data-bind="show-quiz-settings-popup"><span id="quizSettingsChip">⚙️ <span
+                    class="lang-kr">퀴즈설정</span><span class="lang-en">Quiz Settings</span></span></div>
+        <div class="control-chip" data-bind="show-vocab-search"><span id="vocabSearchChip2">🔍 <span
+                    class="lang-kr">단어검색</span><span class="lang-en">Word Search</span></span></div>
+        <div class="control-chip primary" data-bind="start-quiz"><span id="startChip">▶ <span
+                    class="lang-kr">시작</span><span class="lang-en">Start</span></span></div>
+    </div>
+
+    <!-- 컨트롤 바 (SRS) -->
+    <div class="control-bar" id="srsControls" style="display: none;">
+        <div class="control-chip" data-bind="show-range-popup">📍 <span id="rangeText3">1-300</span></div>
+        <div class="control-chip" data-bind="show-srs-settings-popup"><span id="srsSettingsChip">🔄 <span
+                    class="lang-kr">SRS 설정</span><span class="lang-en">SRS Settings</span></span></div>
+        <div class="control-chip" data-bind="show-filter-popup"><span id="filterChip2">🎚️ <span
+                    class="lang-kr">필터</span><span class="lang-en">Filter</span></span></div>
+        <div class="control-chip" data-bind="show-vocab-search"><span id="vocabSearchChip3">🔍 <span
+                    class="lang-kr">단어검색</span><span class="lang-en">Word Search</span></span></div>
+    </div>
+
+    <!-- SRS 탭 재생은 깜박이와 똑같아 보여, 스위치가 꺼진 채로도 복습 중이라고 착각하기 쉽다(표시는 updateMobileSrsUI). -->
+    <button type="button" class="srs-off-note" id="srsOffNote" data-bind="show-srs-settings-popup" style="display: none;"><span
+            class="lang-kr">SRS가 꺼져 있어 복습 기록이 쌓이지 않아요 · 눌러서 켜기</span><span
+            class="lang-en">SRS is off, so reviews are not recorded · Tap to turn on</span></button>
+
+    <!-- 컨트롤 바 (회화) -->
+    <div class="control-bar" id="dialogControls" style="display: none;">
+        <div class="control-chip" data-bind="show-dialog-settings-popup"><span id="dialogSettingsChip">💬 <span
+                    class="lang-kr">회화 설정</span><span class="lang-en">Dialog Settings</span></span>
+        </div>
+        <div class="control-chip" data-bind="show-tts-settings-popup"><span id="ttsSettingsChip">🎤 <span
+                    class="lang-kr">음성 설정</span><span class="lang-en">TTS Settings</span></span></div>
+        <div class="control-chip" data-bind="show-dialog-jump-popup"><span id="dialogJumpChip">📜 <span
+                    class="lang-kr">문장 이동</span><span class="lang-en">Jump to Line</span></span></div>
+        <div class="control-chip" data-bind="print-dialog-script"><span id="dialogPrintChip">🖨️ <span
+                    class="lang-kr">대본 출력</span><span class="lang-en">Print Script</span></span></div>
+        <!-- 원문 보기: 보기 방식을 "해석만/블라인드"로 둔 줄에서 원문이 가려져 있는 동안에만 보인다(js/render_stats.js). -->
+        <div class="control-chip" id="dialogRevealChip" data-bind="dialog-reveal" style="display: none;"><span>👁 <span
+                    class="lang-kr">원문 보기</span><span class="lang-en">Show Text</span></span></div>
+        <div class="control-chip primary" data-bind="start-app"><span id="startChip2">▶ <span
+                    class="lang-kr">시작</span><span class="lang-en">Start</span></span></div>
+    </div>
+
+    <!-- 상태 메시지 한 줄 — PDF 로드 완료(js/pdf_import.js) / TTS 재생 문제 안내
+         (js/tts_playback.js)처럼 모드와 무관하게 잠깐 안내할 내용을 여기에 채운다.
+         비어있을 땐 아무것도 안 보인다. -->
+    <div id="stMsg" class="st-msg"></div>
+
+    <!-- 카드 영역 -->
+    <div class="card-area">
+        <div class="flash-card" id="flashCard">
+            <div class="card-info">
+                <span class="card-info-left"><span id="cardNumber">#-</span><span id="quizElapsed" class="quiz-elapsed" style="display:none;"></span></span>
+                <span class="card-status-group">
+                    <span id="cardStatus">-</span>
+                    <button type="button" class="typing-stuck-reset-btn" id="typingStuckResetBtn"
+                        data-bind="reset-typing-stuck" style="display:none;" title="버벅임 카운트 리셋 (R키)" data-i18n-title="titleStuckReset"
+                        aria-label="버벅임 카운트 리셋" data-i18n-aria="ariaStuckReset">↺</button>
+                </span>
+            </div>
+            <div class="card-word" id="cardWord">
+                <div class="load-file-icon">📁</div>
+                <div class="load-file-msg" id="loadFileMessage"><span class="lang-kr">파일을 불러주세요</span><span
+                        class="lang-en">Please load a file</span></div>
+                <button class="action-btn load-file-btn" id="fileSelectBtn" data-bind="trigger-file-input-stop">
+                    <span class="lang-kr">파일 선택</span><span class="lang-en">Select File</span>
+                </button>
+            </div>
+            <div class="card-meaning" id="cardMeaning"></div>
+            <!-- 파생어/예문(core/js/data_parser_common.js의 parseVocabulary()가 ③④번째 줄로 채우는
+                 derivative/example/exampleTranslation 필드) — 둘 다 없으면 비워둔 채
+                 숨겨진다. 암기 공개(studyRevealMode)가 off가 아닐 땐 뜻과 함께 아직
+                 공개 전일 수 있어(정답 힌트가 되므로) render_stats.js가 그 타이밍에는
+                 항상 비워서 렌더링한다. -->
+            <div class="card-extra" id="cardExtra" style="display:none;"></div>
+
+            <!-- ✍️ 영작모드 - 타이핑 연습: 해석 아래 입력창 + 원문보기 -->
+            <div class="typing-practice-area" id="typingPracticeArea" style="display: none;">
+                <textarea id="typingPracticeInput" class="typing-practice-input" rows="2"
+                    placeholder="여기에 원문을 입력해보세요"
+                    autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+                <button type="button" class="typing-practice-reveal-btn" id="typingPracticeRevealBtn"
+                    data-bind="reveal-typing-original">
+                    🔍 <span class="lang-kr">원문보기</span><span class="lang-en">Show Original</span>
+                </button>
+                <div class="typing-practice-original-row" id="typingPracticeOriginalRow" style="display: none;">
+                    <div class="typing-practice-original" id="typingPracticeOriginal"></div>
+                    <button type="button" class="typing-practice-replay-btn" id="typingPracticeReplayBtn"
+                        data-bind="replay-typing-original" title="다시듣기 (Space)" data-i18n-title="titleReplay" aria-label="다시듣기" data-i18n-aria="ariaReplay">
+                        🔊
+                    </button>
+                </div>
+            </div>
+
+            <div class="quiz-options" id="quizOpt" style="display: none;"></div>
+            <!-- 화면엔 안 보이지만 스크린리더에는 정답/오답 판정을 읽어준다(quiz-btn의
+                 .correct/.wrong 색만으로는 시각 피드백뿐이라 못 들음) -->
+            <div id="quizAriaLive" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📱 학습창 풀스크린 플로팅 버튼 -->
+    <button class="study-fullscreen-btn" id="floatingFullscreenBtn" data-bind="toggle-study-fullscreen"
+        title="학습창 풀스크린" data-i18n-title="fullscreenEnter" aria-label="학습창 풀스크린" data-i18n-aria="ariaFullscreen">
+        ⛶
+    </button>
+
+    <!-- 🔁 쉐도잉 현재 세트 반복(AB) 플로팅 버튼 (설정창 없이 토글) -->
+    <button class="shadow-loop-btn" id="shadowLoopFloatingBtn" data-bind="toggle-shadow-loop" title="쉐도잉 현재 세트 반복" data-i18n-title="ariaShadowRepeat"
+        style="display:none;" aria-pressed="false" aria-label="쉐도잉 현재 세트 반복" data-i18n-aria="ariaShadowRepeat">
+        🔁
+    </button>
+
+    <!-- 하단 네비게이션 -->
+    <div class="bottom-nav">
+        <button class="nav-btn" id="prevWordBtn" data-bind="prev-word" aria-label="이전 단어" data-i18n-aria="ariaPrevWord">◀</button>
+        <button class="nav-btn" id="toggleMemBtn" data-bind="toggle-mem" aria-label="암기 표시 토글" data-i18n-aria="ariaToggleMem">⭐</button>
+        <button class="nav-btn" data-bind="toggle-play-pause" id="playPauseBtn" aria-label="재생/일시정지" data-i18n-aria="ariaPlayPause">▶</button>
+        <button class="nav-btn manual-answer-btn" id="manualAnswerBtn" data-bind="show-manual-answer"
+            style="display: none;" aria-label="정답 보기" data-i18n-aria="ariaShowAnswer">🔍</button>
+        <button class="nav-btn" id="toggleStarBtn" data-bind="toggle-star" aria-label="즐겨찾기 토글" data-i18n-aria="ariaToggleStar">★</button>
+        <button class="nav-btn" id="nextWordBtn" data-bind="next-word" aria-label="다음 단어" data-i18n-aria="ariaNextWord">▶</button>
+    </div>
+
+    <!-- 범위 선택 팝업 -->
+    <div class="popup-overlay" id="rangePopup" data-overlay-close="rangePopup">
+        <div class="popup" role="dialog" aria-modal="true" aria-labelledby="titleRange" tabindex="-1">
+            <div class="popup-header">
+                <div class="popup-title" id="titleRange">📍 <span class="lang-kr">단어 범위</span><span class="lang-en">Word
+                        Range</span></div>
+                <button class="popup-close" aria-label="닫기" data-i18n-aria="close" data-close-popup="rangePopup">×</button>
+            </div>
+            <div class="setting-group" id="rangeManualGroup">
+                <div class="range-input">
+                    <input type="number" id="startIdx" value="1" placeholder="시작" data-i18n-ph="phStart">
+                    <span>~</span>
+                    <input type="number" id="endIdx" value="300" placeholder="끝" data-i18n-ph="phEnd">
+                </div>
+                <div class="btn-grid">
+                    <button class="option-btn" data-bind="set-range" data-start="1" data-end="100">1-100</button>
+                    <button class="option-btn" data-bind="set-range" data-start="101" data-end="200">101-200</button>
+                    <button class="option-btn" data-bind="set-range" data-start="201" data-end="300">201-300</button>
+                    <button class="option-btn" data-bind="set-range" data-start="301" data-end="400">301-400</button>
+                    <button class="option-btn" data-bind="set-range" data-start="401" data-end="500">401-500</button>
+                    <button class="option-btn" id="btnAll" data-bind="set-range-all"><span
+                            class="lang-kr">전체</span><span class="lang-en">All</span></button>
+                </div>
+            </div>
+            <div class="setting-group" id="studyRoundGroup">
+                <label class="setting-label" id="labelStudyRound"><span class="lang-kr">분할 라운드</span><span
+                        class="lang-en">Split rounds</span></label>
+                <div class="checkbox-group" role="group" aria-labelledby="labelStudyRound">
+                    <div class="checkbox-item" data-bind="toggle-study-round" data-setting="on">
+                        <div class="checkbox" id="studyRoundOnBox"></div>
+                        <span><span class="lang-kr">라운드 크기만큼 차례대로 보기</span><span
+                                class="lang-en">Go through the list in rounds</span></span>
+                    </div>
+                    <div class="checkbox-item" data-bind="toggle-study-round" data-setting="reverse">
+                        <div class="checkbox" id="studyRoundRevBox"></div>
+                        <span><span class="lang-kr">맨 뒤 번호부터 거꾸로 진행</span><span
+                                class="lang-en">Go backward from the last number</span></span>
+                    </div>
+                </div>
+                <div class="wrong-days-row">
+                    <label class="set-label-14" for="studyRoundSize"><span class="lang-kr">라운드 크기</span><span
+                            class="lang-en">Round size</span></label>
+                    <input type="number" id="studyRoundSize" class="ox-custom-input" min="1" step="1" inputmode="numeric">
+                </div>
+                <div class="wrong-days-row">
+                    <label class="set-label-14" for="studyRoundPos"><span class="lang-kr">다음 시작 위치 (거꾸로면 라운드의 가장 큰 번호)</span><span
+                            class="lang-en">Next start (backward: the round's highest number)</span></label>
+                    <input type="number" id="studyRoundPos" class="ox-custom-input" min="1" step="1" inputmode="numeric">
+                </div>
+                <div class="setting-hint space-top-6" id="studyRoundInfo"></div>
+                <div class="setting-hint space-top-6"><span class="lang-kr">리스트마다 따로 기억합니다(퀴즈 분할 라운드와 별개). 라운드를 끝까지 보면 다음 위치로 넘어가고, ▶를 누르면 다음 라운드가 시작됩니다. 켜 두면 범위는 자동입니다.</span><span
+                        class="lang-en">Remembered per list, separately from quiz split rounds. When you finish a round the position moves on, and ▶ starts the next round. While on, the range is automatic.</span></div>
+            </div>
+            <button class="action-btn" id="btnApply1" data-bind="apply-range"><span class="lang-kr">적용</span><span
+                    class="lang-en">Apply</span></button>
+        </div>
+    </div>
+
+    <!-- 속도 선택 팝업 -->
+    <div class="popup-overlay" id="speedPopup" data-overlay-close="speedPopup">
+        <div class="popup" role="dialog" aria-modal="true" aria-labelledby="titleSpeed" tabindex="-1">
+            <div class="popup-header">
+                <div class="popup-title" id="titleSpeed">⚡ <span class="lang-kr">깜박이 속도</span><span
+                        class="lang-en">Flashcard Speed</span></div>
+                <button class="popup-close" aria-label="닫기" data-i18n-aria="close" data-close-popup="speedPopup">×</button>
+            </div>
+            <div class="setting-group">
+                <div class="btn-grid">
+                    <button class="option-btn" id="speedFast" data-bind="set-speed" data-speed="1.0"><span
+                            id="textFast"><span class="lang-kr">빠름</span><span
+                                class="lang-en">Fast</span></span><br>1<span id="secText1"><span
+                                class="lang-kr">초</span><span class="lang-en">s</span></span></button>
+                    <button class="option-btn active" id="speedNormal" data-bind="set-speed" data-speed="2.0"><span
+                            id="textNormal"><span class="lang-kr">보통</span><span
+                                class="lang-en">Normal</span></span><br>2<span id="secText2"><span
+                                class="lang-kr">초</span><span class="lang-en">s</span></span></button>
+                    <button class="option-btn" id="speedSlow" data-bind="set-speed" data-speed="3.0"><span
+                            id="textSlow"><span class="lang-kr">느림</span><span
+                                class="lang-en">Slow</span></span><br>3<span id="secText3"><span
+                                class="lang-kr">초</span><span class="lang-en">s</span></span></button>
+                </div>
+                <div class="speed-custom-row">
+                    <input type="number" id="speedCustomInput" min="0.5" max="60" step="0.5"
+                        placeholder="직접입력" data-i18n-ph="phCustomInput"
+                        class="set-field-flex">
+                    <button class="option-btn speed-custom-apply" id="speedCustomApplyBtn" data-bind="set-speed-custom">
+                        <span class="lang-kr">적용</span><span class="lang-en">Apply</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 크기 선택 팝업 -->
+    <div class="popup-overlay" id="sizePopup" data-overlay-close="sizePopup">
+        <div class="popup" role="dialog" aria-modal="true" aria-labelledby="titleSize" tabindex="-1">
+            <div class="popup-header">
+                <div class="popup-title" id="titleSize">🔤 <span class="lang-kr">글자 크기</span><span class="lang-en">Font
+                        Size</span></div>
+                <button class="popup-close" aria-label="닫기" data-i18n-aria="close" data-close-popup="sizePopup">×</button>
+            </div>
+            <div class="setting-group">
+                <label class="setting-label" id="labelWordFontSize" for="fontSizeSlider"><span class="lang-kr">원문</span><span
+                        class="lang-en">Original</span><span class="size-label-hint" id="wordFontSizeHint"
+                        style="display:none;"><span class="lang-kr"> (답)</span><span class="lang-en"> (Answer)</span></span></label>
+                <div class="slider-container">
+                    <!-- max="72"는 폰 기준 기본값. PC(터치 없는 넓은 화면)에서는
+                         js/ui_render.js의 uiApplyFontSizeSliderRange()가 로드 시
+                         120으로 올려준다 — 여기 숫자만 보고 상한을 오해하지 말 것. -->
+                    <input type="range" class="slider" id="fontSizeSlider" min="24" max="72" value="48"
+                        data-input="updateFontSize">
+                    <div class="slider-value" id="fontSizeValue">48px</div>
+                </div>
+            </div>
+            <div class="setting-group">
+                <label class="setting-label" id="labelWordFontWeight"><span class="lang-kr">원문 굵기</span><span
+                        class="lang-en">Original Boldness</span></label>
+                <div class="btn-grid" role="group" aria-labelledby="labelWordFontWeight">
+                    <button class="option-btn" id="weightLight" data-bind="set-word-font-weight" data-weight="500"><span
+                            class="lang-kr">가늘게</span><span class="lang-en">Light</span></button>
+                    <button class="option-btn active" id="weightNormal" data-bind="set-word-font-weight" data-weight="600"><span
+                            class="lang-kr">보통</span><span class="lang-en">Normal</span></button>
+                    <button class="option-btn" id="weightBold" data-bind="set-word-font-weight" data-weight="700"><span
+                            class="lang-kr">굵게</span><span class="lang-en">Bold</span></button>
+                </div>
+            </div>
+            <div class="setting-group">
+                <label class="setting-label" id="labelMeaningFontSize" for="meaningFontSizeSlider"><span class="lang-kr">해석</span><span
+                        class="lang-en">Translation</span><span class="size-label-hint" id="meaningFontSizeHint"
+                        style="display:none;"><span class="lang-kr"> (문제·입력창)</span><span class="lang-en"> (Question &amp; input)</span></span></label>
+                <div class="slider-container">
+                    <!-- 원문 슬라이더와 동일한 규칙: 폰 기준 min/max는 20~56, PC에서는
+                         uiApplyFontSizeSliderRange()가 로드 시 최대치를 넓혀준다. -->
+                    <input type="range" class="slider" id="meaningFontSizeSlider" min="20" max="56" value="34"
+                        data-input="updateMeaningFontSize">
+                    <div class="slider-value" id="meaningFontSizeValue">34px</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 퀴즈 설정 팝업 -->
+    <div class="popup-overlay" id="quizSettingsPopup" data-overlay-close="quizSettingsPopup">
+        <div class="popup" role="dialog" aria-modal="true" aria-labelledby="titleQuizSettings" tabindex="-1">
+            <div class="popup-header">
+                <div class="popup-title" id="titleQuizSettings">⚙️ <span class="lang-kr">퀴즈 설정</span><span
+                        class="lang-en">Quiz Settings</span></div>
+                <button class="popup-close" aria-label="닫기" data-i18n-aria="close" data-close-popup="quizSettingsPopup">×</button>
+            </div>
+            <div class="setting-group">
+                <label class="setting-label" id="labelQuizDirection"><span class="lang-kr">퀴즈 방향</span><span
+                        class="lang-en">Quiz Direction</span></label>
+                <div class="btn-grid" role="group" aria-labelledby="labelQuizDirection">
+                    <button class="option-btn active" id="dirEngToKor" data-bind="set-quiz-direction"
+                        data-dir="wordToMeaning"><span id="textEngToKor"><span class="lang-kr">앞→뒤</span><span
+                                class="lang-en">Front→Back</span></span></button>
+                    <button class="option-btn" id="dirKorToEng" data-bind="set-quiz-direction"
+                        data-dir="meaningToWord"><span id="textKorToEng"><span class="lang-kr">뒤→앞</span><span
+                                class="lang-en">Back→Front</span></span></button>
+                    <button class="option-btn" id="dirMixed" data-bind="set-quiz-direction" data-dir="mixed"><span
+                            id="textMixed"><span class="lang-kr">혼합</span><span
+                                class="lang-en">Mixed</span></span></button>
+                </div>
+            </div>
+            <div class="setting-group">
+                <label class="setting-label" id="labelQuizAnswerMode"><span class="lang-kr">답 방식</span><span
+                        class="lang-en">Answer Type</span></label>
+                <div class="btn-grid" role="group" aria-labelledby="labelQuizAnswerMode">
+                    <button class="option-btn active" id="answerModeChoice" data-bind="set-quiz-answer-mode"
+                        data-mode="choice"><span class="lang-kr">객관식</span><span
+                            class="lang-en">Multiple choice</span></button>
+                    <button class="option-btn" id="answerModeTyping" data-bind="set-quiz-answer-mode"
+                        data-mode="typing"><span class="lang-kr">주관식(직접 입력)</span><span
+                            class="lang-en">Type the answer</span></button>
+                    <button class="option-btn" id="answerModeOx" data-bind="set-quiz-answer-mode"
+                        data-mode="ox"><span class="lang-kr">OX (맞다/아니다)</span><span
+                            class="lang-en">True / False</span></button>
+                </div>
+            </div>
+            <div class="setting-group" id="quizOxGroup" style="display: none;">
+                <label class="setting-label" id="labelOxFake"><span class="lang-kr">가짜 짝 비율</span><span
+                        class="lang-en">Share of fake pairs</span></label>
+                <div class="btn-grid" role="group" aria-labelledby="labelOxFake">
+                    <button class="option-btn" id="oxFake25" data-bind="set-ox-fake" data-ratio="25"><span class="lang-kr">가짜 적게</span><span
+                            class="lang-en">Fewer</span><br>25%</button>
+                    <button class="option-btn active" id="oxFake50" data-bind="set-ox-fake" data-ratio="50"><span class="lang-kr">반반</span><span
+                            class="lang-en">Half</span><br>50%</button>
+                    <button class="option-btn" id="oxFake75" data-bind="set-ox-fake" data-ratio="75"><span class="lang-kr">가짜 많이</span><span
+                            class="lang-en">More</span><br>75%</button>
+                </div>
+                <div class="ox-stepper space-top-6">
+                    <span class="ox-stepper-label"><span class="lang-kr">직접 입력 (10~90%)</span><span class="lang-en">Custom (10–90%)</span></span>
+                    <input type="number" id="oxFakeCustom" class="ox-custom-input" min="10" max="90" step="1" inputmode="numeric" aria-labelledby="labelOxFake">
+                </div>
+                <label class="setting-label space-top-6" id="labelOxTime"><span class="lang-kr">제한시간 (0=끔)</span><span
+                        class="lang-en">Time limit (0 = off)</span></label>
+                <div class="ox-stepper">
+                    <button type="button" class="option-btn ox-step-btn" data-bind="adjust-ox" data-key="oxTimeLimit" data-delta="-1" aria-label="-1">−</button>
+                    <span class="ox-step-value" id="oxTimeLimitValue">0</span>
+                    <button type="button" class="option-btn ox-step-btn" data-bind="adjust-ox" data-key="oxTimeLimit" data-delta="1" aria-label="+1">+</button>
+                </div>
+                <label class="setting-label space-top-6" id="labelOxWrong"><span class="lang-kr">오답 표시 시간</span><span
+                        class="lang-en">Wrong answer display time</span></label>
+                <div class="ox-stepper">
+                    <button type="button" class="option-btn ox-step-btn" data-bind="adjust-ox" data-key="oxWrongSec" data-delta="-0.5" aria-label="-0.5">−</button>
+                    <span class="ox-step-value" id="oxWrongSecValue">1.2</span>
+                    <button type="button" class="option-btn ox-step-btn" data-bind="adjust-ox" data-key="oxWrongSec" data-delta="0.5" aria-label="+0.5">+</button>
+                </div>
+                <div class="setting-hint space-top-6"><span class="lang-kr">맞히면 바로 다음 문제로 넘어갑니다. 틀리면 정답을 보여준 뒤 넘어가고, 화면을 탭하면 바로 넘어갑니다. 키보드는 ←(O) / →(X).</span><span
+                        class="lang-en">A correct answer moves on instantly. After a wrong answer the right pair is shown, then it moves on; tap anywhere to skip ahead. Keyboard: ← (O) / → (X).</span></div>
+            </div>
+            <div class="setting-group" id="quizTargetGroup">
+                <label class="setting-label" id="labelQuizTarget"><span class="lang-kr">목표 정답률 (최고 기록 비교 기준)</span><span
+                        class="lang-en">Target accuracy (for best-time comparison)</span></label>
+                <div class="ox-stepper">
+                    <button type="button" class="option-btn ox-step-btn" data-bind="adjust-quiz-target" data-delta="-5" aria-label="-5">−</button>
+                    <input type="number" id="quizTargetRate" class="ox-custom-input" min="10" max="100" step="1" inputmode="numeric" aria-labelledby="labelQuizTarget">
+                    <span class="ox-step-value">%</span>
+                    <button type="button" class="option-btn ox-step-btn" data-bind="adjust-quiz-target" data-delta="5" aria-label="+5">+</button>
+                </div>
+                <div class="setting-hint space-top-6"><span class="lang-kr">객관식·OX에서 이 정답률 이상으로 푼 판만 같은 조건(문제 수·답 방식·목표)의 최고 기록과 비교됩니다. 미달한 판은 기록에서 빠집니다.</span><span
+                        class="lang-en">In multiple choice and True/False, only rounds at or above this accuracy are compared with the best time for the same setup (question count, answer type, target). Rounds below it are left out of the record.</span></div>
+            </div>
+            <div class="setting-group" id="splitRoundGroup">
+                <label class="setting-label" id="labelSplitRound"><span class="lang-kr">분할 라운드</span><span
+                        class="lang-en">Split rounds</span></label>
+                <div class="checkbox-group" role="group" aria-labelledby="labelSplitRound">
+                    <div class="checkbox-item" data-bind="toggle-quiz-setting" data-setting="splitRound">
+                        <div class="checkbox" id="quizSplitOn"></div>
+                        <span><span class="lang-kr">리스트를 라운드로 쪼개 이어서 풀기</span><span
+                                class="lang-en">Work through the list in rounds</span></span>
+                    </div>
+                    <div class="checkbox-item" data-bind="toggle-quiz-setting" data-setting="splitReverse">
+                        <div class="checkbox" id="quizSplitReverse"></div>
+                        <span><span class="lang-kr">맨 뒤 번호부터 거꾸로 진행</span><span
+                                class="lang-en">Go backward from the last number</span></span>
+                    </div>
+                </div>
+                <div class="wrong-days-row">
+                    <label class="set-label-14" for="splitRoundSize"><span class="lang-kr">라운드 크기</span><span
+                            class="lang-en">Round size</span></label>
+                    <input type="number" id="splitRoundSize" class="ox-custom-input" min="1" step="1" inputmode="numeric">
+                </div>
+                <div class="wrong-days-row">
+                    <label class="set-label-14" for="splitRoundPos"><span class="lang-kr">다음 시작 위치 (거꾸로면 라운드의 가장 큰 번호)</span><span
+                            class="lang-en">Next start (backward: the round's highest number)</span></label>
+                    <input type="number" id="splitRoundPos" class="ox-custom-input" min="1" step="1" inputmode="numeric">
+                </div>
+                <div class="setting-hint space-top-6" id="splitRoundInfo"></div>
+                <div class="setting-hint space-top-6"><span class="lang-kr">리스트마다 따로 기억합니다. 라운드를 끝까지 풀어 결과지가 뜰 때만 다음 위치로 넘어가고, 중간에 그만두거나 틀린 것만 다시 풀면 그대로입니다. 켜 두면 범위와 문제 수는 이번 라운드로 자동 정해집니다.</span><span
+                        class="lang-en">Remembered per list. The position moves on only when you finish a round and the result sheet appears; quitting midway or redoing only the wrong ones leaves it. While on, the range and question count are set to the current round automatically.</span></div>
+            </div>
+            <div class="setting-group" id="quizMultiMeaningGroup" style="display: none;">
+                <label class="setting-label" id="labelQuizMultiMeaning"><span class="lang-kr">뜻이 여러 개일 때</span><span
+                        class="lang-en">When a word has several meanings</span></label>
+                <div class="btn-grid" role="group" aria-labelledby="labelQuizMultiMeaning">
+                    <button class="option-btn active" id="multiMeaningFirst" data-bind="set-quiz-multi-meaning"
+                        data-multi="first"><span class="lang-kr">첫 뜻만</span><span
+                            class="lang-en">First only</span></button>
+                    <button class="option-btn" id="multiMeaningAll" data-bind="set-quiz-multi-meaning"
+                        data-multi="all"><span class="lang-kr">전부 쓰기</span><span
+                            class="lang-en">All of them</span></button>
+                </div>
+                <div class="setting-hint space-top-6"><span class="lang-kr">앞에 나온 뜻이 메인 뜻입니다. 전부 쓰기는 쉼표(,)로 구분해 입력하세요.</span><span
+                        class="lang-en">The first meaning is the main one. For "All", separate meanings with commas.</span></div>
+            </div>
+            <div class="setting-group">
+                <label class="setting-label" id="labelWrongDelay"><span class="lang-kr">오답 지연 시간</span><span
+                        class="lang-en">Wrong Answer Delay</span></label>
+                <div class="btn-grid" role="group" aria-labelledby="labelWrongDelay">
+                    <button class="option-btn" id="delayFast" data-bind="set-quiz-delay" data-delay="0.5"><span
+                            id="delayFastText"><span class="lang-kr">빠름</span><span
+                                class="lang-en">Fast</span></span><br>0.5<span id="secDelayText1"><span
+                                class="lang-kr">초</span><span class="lang-en">s</span></span></button>
+                    <button class="option-btn active" id="delayNormal" data-bind="set-quiz-delay" data-delay="1.0"><span
+                            id="delayNormalText"><span class="lang-kr">보통</span><span
+                                class="lang-en">Normal</span></span><br>1<span id="secDelayText2"><span
+                                class="lang-kr">초</span><span class="lang-en">s</span></span></button>
+                    <button class="option-btn" id="delaySlow" data-bind="set-quiz-delay" data-delay="1.5"><span
+                            id="delaySlowText"><span class="lang-kr">느림</span><span
+                                class="lang-en">Slow</span></span><br>1.5<span id="secDelayText3"><span
+                                class="lang-kr">초</span><span class="lang-en">s</span></span></button>
+                </div>
+            </div>
+            <div class="setting-group">
+                <label class="setting-label" id="labelStarReview"><span class="lang-kr">별표 복습</span><span
+                        class="lang-en">Star Review</span></label>
+                <div class="checkbox-group" role="group" aria-labelledby="labelStarReview">
+                    <div class="checkbox-item" data-bind="toggle-quiz-setting" data-setting="wrongRevive">
+                        <div class="checkbox" id="quizWrongRevive"></div>
+                        <span id="textWrongRevive"><span class="lang-kr">별표 복습 포함</span><span class="lang-en">Include
+                                Star Review</span></span>
+                    </div>
+                </div>
+                <div class="wrong-days-row">
+                    <label class="set-label-14" id="labelWrongDaysBasis" for="wrongDaysInput"><span class="lang-kr">기준:</span><span
+                            class="lang-en">Based on:</span></label>
+                    <input type="number" id="wrongDaysInput" value="7" min="1" max="365" class="wrong-days-input"
+                        data-change="setWrongDaysFromInput">
+                    <label class="set-label-14" id="labelWrongDaysUnit" for="wrongDaysInput"><span class="lang-kr">일 전</span><span
+                            class="lang-en">days ago</span></label>
+                </div>
+                <div class="btn-grid space-top-8">
+                    <button class="option-btn" id="wrongDays3" data-bind="set-wrong-days" data-days="3"><span
+                            id="wrongDays3Text"><span class="lang-kr">3일</span><span class="lang-en">3
+                                days</span></span></button>
+                    <button class="option-btn active" id="wrongDays7" data-bind="set-wrong-days" data-days="7"><span
+                            id="wrongDays7Text"><span class="lang-kr">7일</span><span class="lang-en">7
+                                days</span></span></button>
+                    <button class="option-btn" id="wrongDays14" data-bind="set-wrong-days" data-days="14"><span
+                            id="wrongDays14Text"><span class="lang-kr">14일</span><span class="lang-en">14
+                                days</span></span></button>
+                    <button class="option-btn" id="wrongDays30" data-bind="set-wrong-days" data-days="30"><span
+                            id="wrongDays30Text"><span class="lang-kr">30일</span><span class="lang-en">30
+                                days</span></span></button>
+                </div>
+            </div>
+            <div class="setting-group">
+                <label class="setting-label" id="labelOtherOptionsQuiz"><span class="lang-kr">기타 옵션</span><span
+                        class="lang-en">Other Options</span></label>
+                <div class="checkbox-group" role="group" aria-labelledby="labelOtherOptionsQuiz">
+                    <div class="checkbox-item" data-bind="toggle-quiz-setting" data-setting="hint">
+                        <div class="checkbox checked" id="quizHint"></div>
+                        <span id="textQuizHint"><span class="lang-kr">정답 표시</span><span class="lang-en">Show
+                                Hint</span></span>
+                    </div>
+                    <div class="checkbox-item" data-bind="toggle-quiz-setting" data-setting="elapsed">
+                        <div class="checkbox checked" id="quizShowElapsed"></div>
+                        <span id="textQuizShowElapsed"><span class="lang-kr">경과 시간 표시</span><span
+                                class="lang-en">Show elapsed time</span></span>
+                    </div>
+                    <div class="checkbox-item" data-bind="toggle-quiz-setting" data-setting="shuffle">
+                        <div class="checkbox checked" id="quizShuffle"></div>
+                        <span id="textQuizShuffle"><span class="lang-kr">섞기</span><span
+                                class="lang-en">Shuffle</span></span>
+                    </div>
+                </div>
+            </div>
+            <div class="setting-group">
+                <label class="setting-label" id="labelTestPrint"><span class="lang-kr">테스트지 출력</span><span
+                        class="lang-en">Print Test</span></label>
+                <div class="btn-grid" role="group" aria-labelledby="labelTestPrint">
+                    <button class="option-btn print-question-btn" id="btnTestQuestion" data-bind="generate-test-pdf" data-type="test"><span id="btnTestQuestionText"><span class="lang-kr">📄
+                                문제지</span><span class="lang-en">📄 Question Sheet</span></span></button>
+                    <button class="option-btn print-answer-btn" id="btnTestAnswer" data-bind="generate-test-pdf" data-type="answer"><span id="btnTestAnswerText"><span class="lang-kr">✅
+                                정답지</span><span class="lang-en">✅ Answer Sheet</span></span></button>
+                </div>
+            </div>
+            <div class="setting-group">
+                <label class="setting-label" id="labelPassagePrint"><span class="lang-kr">장문 지문 출력</span><span
+                        class="lang-en">Print Passage</span></label>
+                <div class="btn-grid" role="group" aria-labelledby="labelPassagePrint">
+                    <button class="option-btn print-question-btn" id="btnPassageQuestion" data-bind="generate-passage-pdf" data-type="test"><span id="btnPassageQuestionText"><span class="lang-kr">📄
+                                문제지</span><span class="lang-en">📄 Question Sheet</span></span></button>
+                    <button class="option-btn print-answer-btn" id="btnPassageAnswer" data-bind="generate-passage-pdf" data-type="answer"><span id="btnPassageAnswerText"><span class="lang-kr">✅
+                                정답지</span><span class="lang-en">✅ Answer Sheet</span></span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 필터 팝업 -->
+    <div class="popup-overlay" id="filterPopup" data-overlay-close="filterPopup">
+        <div class="popup" role="dialog" aria-modal="true" aria-labelledby="titleFilter" tabindex="-1">
+            <div class="popup-header">
+                <div class="popup-title" id="titleFilter">🔍 <span class="lang-kr">필터</span><span
+                        class="lang-en">Filter</span></div>
+                <button class="popup-close" aria-label="닫기" data-i18n-aria="close" data-close-popup="filterPopup">×</button>
+            </div>
+            <div class="setting-group">
+                <label class="setting-label" id="labelStudyReveal"><span class="lang-kr">깜박이 공개 방식</span><span
+                        class="lang-en">Flashcard Reveal</span></label>
+                <div class="btn-grid btn-grid-2" role="group" aria-labelledby="labelStudyReveal">
+                    <button class="option-btn active" id="studyRevealOff" data-bind="set-study-reveal-mode"
+                        data-mode="off"><span id="textStudyRevealOff"><span class="lang-kr">동시 표시</span><span
+                                class="lang-en">Show Both</span></span></button>
+                    <button class="option-btn" id="studyRevealWordFirst" data-bind="set-study-reveal-mode"
+                        data-mode="wordFirst"><span id="textStudyRevealWordFirst"><span class="lang-kr">단어→뜻</span><span
+                                class="lang-en">Word→Meaning</span></span></button>
+                    <button class="option-btn" id="studyRevealMeaningFirst" data-bind="set-study-reveal-mode"
+                        data-mode="meaningFirst"><span id="textStudyRevealMeaningFirst"><span class="lang-kr">뜻→단어</span><span
+                                class="lang-en">Meaning→Word</span></span></button>
+                    <button class="option-btn" id="studyRevealMixed" data-bind="set-study-reveal-mode"
+                        data-mode="mixed"><span id="textStudyRevealMixed"><span class="lang-kr">혼합</span><span
+                                class="lang-en">Mixed</span></span></button>
+                </div>
+                <div class="setting-hint space-top-6" id="textStudyRevealDesc">
+                    <span class="lang-kr">깜박이(단어장) 모드 전용. 단어→뜻/뜻→단어는 한쪽이 먼저 보이고 나머지가 재생속도의 절반 뒤에 나타납니다. 혼합은 카드마다 둘 중 하나를 무작위로 씁니다.</span>
+                    <span class="lang-en">Flashcard mode only. Word→Meaning/Meaning→Word show one side first and reveal the other halfway through the flashcard speed. Mixed picks randomly per card.</span>
+                </div>
+            </div>
+            <div class="setting-group">
+                <label class="setting-label" id="labelStudyAutoRead"><span class="lang-kr">깜박이 자동 읽기</span><span
+                        class="lang-en">Flashcard Auto Read</span></label>
+                <div class="btn-grid btn-grid-2" role="group" aria-labelledby="labelStudyAutoRead">
+                    <button class="option-btn active" id="studyAutoReadWord" data-bind="set-study-auto-read"
+                        data-mode="word"><span class="lang-kr">단어만</span><span class="lang-en">Word Only</span></button>
+                    <button class="option-btn" id="studyAutoReadDerivative" data-bind="set-study-auto-read"
+                        data-mode="derivative"><span class="lang-kr">+파생어</span><span class="lang-en">+Derivative</span></button>
+                    <button class="option-btn" id="studyAutoReadExample" data-bind="set-study-auto-read"
+                        data-mode="example"><span class="lang-kr">+예문</span><span class="lang-en">+Example</span></button>
+                    <button class="option-btn" id="studyAutoReadBoth" data-bind="set-study-auto-read"
+                        data-mode="both"><span class="lang-kr">+파생어+예문</span><span class="lang-en">+Both</span></button>
+                </div>
+                <div class="setting-hint space-top-6">
+                    <span class="lang-kr">자동 발음이 켜져 있을 때, 단어 다음에 고른 줄을 펼쳐 보이며 이어 읽습니다(예문 해석은 안 읽음). 빈 칸은 건너뛰고, 소리가 길면 그 카드만 길어집니다. 공개 방식이 동시 표시일 때만 읽습니다.</span>
+                    <span class="lang-en">With Auto Speak on, reads the chosen lines after the word while opening them (not the example translation). Empty lines are skipped; long audio only lengthens that card. Only with Show Both reveal.</span>
+                </div>
+                <div class="checkbox-group space-top-6" role="group" aria-labelledby="labelStudyAutoRead">
+                    <div class="checkbox-item" data-bind="toggle-filter" data-filter="studyBlind">
+                        <div class="checkbox" id="filterStudyBlind"></div>
+                        <span><span class="lang-kr">🙈 원단어 블라인드</span><span class="lang-en">🙈 Hide Word</span></span>
+                    </div>
+                </div>
+                <div class="setting-hint space-top-6">
+                    <span class="lang-kr">원단어와 뜻을 가리고 소리도 내지 않습니다. 위에서 고른 파생어·예문만 보이고 읽습니다(단어만이면 둘 다). 그 줄이 없는 카드는 건너뜁니다. 공개 방식이 동시 표시일 때만 동작합니다.</span>
+                    <span class="lang-en">Hides the word and its meaning, without sound. Shows and reads only the chosen derivative/example lines (both if Word Only). Cards without them are skipped. Only with Show Both reveal.</span>
+                </div>
+            </div>
+            <div class="setting-group">
+                <label class="setting-label" id="labelWordFilter"><span class="lang-kr">단어 필터</span><span
+                        class="lang-en">Word Filter</span></label>
+                <div class="checkbox-group" role="group" aria-labelledby="labelWordFilter">
+                    <div class="checkbox-item" data-bind="toggle-filter" data-filter="unmem">
+                        <div class="checkbox" id="filterUnmem"></div>
+                        <span id="textUntested"><span class="lang-kr">미테스트</span><span
+                                class="lang-en">Untested</span></span>
+                    </div>
+                    <div class="checkbox-item" data-bind="toggle-filter" data-filter="star">
+                        <div class="checkbox" id="filterStar"></div>
+                        <span id="textStarOnly"><span class="lang-kr">별표만</span><span class="lang-en">Star
+                                Only</span></span>
+                    </div>
+                    <div class="checkbox-item" data-bind="toggle-filter" data-filter="safe">
+                        <div class="checkbox" id="filterSafe"></div>
+                        <span id="textSafeOnly"><span class="lang-kr">안정권만</span><span class="lang-en">Safe
+                                Only</span></span>
+                    </div>
+                    <div class="checkbox-item" data-bind="toggle-filter" data-filter="wrongOnly">
+                        <div class="checkbox" id="filterWrongOnly"></div>
+                        <span id="textWrongOnly"><span class="lang-kr">오답 단어만</span><span class="lang-en">Wrong
+                                Only</span></span>
+                    </div>
+                    <div class="checkbox-item" data-bind="toggle-filter" data-filter="memOnly">
+                        <div class="checkbox" id="filterMemOnly"></div>
+                        <span id="textMemOnly"><span class="lang-kr">외웠음(⭐)만</span><span class="lang-en">Memorized
+                                (⭐) Only</span></span>
+                    </div>
+                    <div class="checkbox-item" data-bind="toggle-filter" data-filter="memExclude">
+                        <div class="checkbox" id="filterMemExclude"></div>
+                        <span id="textMemExclude"><span class="lang-kr">외운 단어(⭐) 빼기</span><span class="lang-en">Hide
+                                Memorized (⭐)</span></span>
+                    </div>
+                </div>
+            </div>
+            <div class="setting-group">
+                <label class="setting-label" id="labelPosFilter"><span class="lang-kr">품사별 (품사 도장이 찍힌 리스트)</span><span
+                        class="lang-en">By part of speech (stamped lists)</span></label>
+                <div class="checkbox-group" role="group" aria-labelledby="labelPosFilter">
+                    <div class="checkbox-item" data-bind="pos-filter" data-pos="noun">
+                        <div class="checkbox" id="posChip_noun"></div>
+                        <span><span class="lang-kr">명사</span><span class="lang-en">Noun</span></span>
+                    </div>
+                    <div class="checkbox-item" data-bind="pos-filter" data-pos="verb">
+                        <div class="checkbox" id="posChip_verb"></div>
+                        <span><span class="lang-kr">동사</span><span class="lang-en">Verb</span></span>
+                    </div>
+                    <div class="checkbox-item" data-bind="pos-filter" data-pos="adj">
+                        <div class="checkbox" id="posChip_adj"></div>
+                        <span><span class="lang-kr">형용사</span><span class="lang-en">Adjective</span></span>
+                    </div>
+                    <div class="checkbox-item" data-bind="pos-filter" data-pos="adv">
+                        <div class="checkbox" id="posChip_adv"></div>
+                        <span><span class="lang-kr">부사</span><span class="lang-en">Adverb</span></span>
+                    </div>
+                </div>
+            </div>
+            <div class="setting-group">
+                <label class="setting-label" id="labelTypingFilter"><span class="lang-kr">영작·독해 필터</span><span
+                        class="lang-en">Writing/Reading Typing Filter</span></label>
+                <div class="checkbox-group" role="group" aria-labelledby="labelTypingFilter">
+                    <div class="checkbox-item" data-bind="toggle-filter" data-filter="typingStuck">
+                        <div class="checkbox" id="filterTypingStuck"></div>
+                        <span id="textTypingStuckOnly"><span class="lang-kr">버벅인 문장만 (영작, S키 체크)</span><span
+                                class="lang-en">Stuck Sentences Only (Writing, S key)</span></span>
+                    </div>
+                    <div class="checkbox-item" data-bind="toggle-filter" data-filter="readingStuck">
+                        <div class="checkbox" id="filterReadingStuck"></div>
+                        <span id="textReadingStuckOnly"><span class="lang-kr">버벅인 문장만 (독해, S키 체크)</span><span
+                                class="lang-en">Stuck Sentences Only (Reading, S key)</span></span>
+                    </div>
+                </div>
+                <div class="setting-hint stuck-hint">
+                    <span class="lang-kr">타이핑 연습 중 S키로 표시한 문장만 모아서 다시 연습할 수 있어요. 영작/독해 기록은 서로 별개이고, 단어 필터와도 별개로 집계됩니다.
+                        두 체크박스를 동시에 켜면 영작 또는 독해 둘 중 하나라도 버벅인 문장을 모아 보여줘요.
+                        현재 문장 하나만 리셋하려면 카드 안 ↺ 버튼이나 <strong>R키</strong>를 쓰세요.</span><span
+                        class="lang-en">Collects sentences you flagged with the S key during typing practice. Writing and reading records are kept separate, and both are tracked separately from the word filters.
+                        Checking both boxes shows sentences stuck in either writing or reading.
+                        To reset just the current sentence, use the ↺ button on the card or the <strong>R key</strong>.</span>
+                </div>
+                <button type="button" class="action-btn stuck-reset-all-btn" id="resetAllTypingStuckBtn"
+                    data-bind="reset-all-typing-stuck">
+                    ↺ <span class="lang-kr">전체 버벅임 카운트 초기화 (영작+독해)</span><span class="lang-en">Reset All Stuck Counts (Writing+Reading)</span>
+                </button>
+            </div>
+            <!-- 컬러 강조(3개)와 기타 옵션(1개)을 한 줄에 나란히 — 따로 두면 자동 발음 하나가 아랫줄에 혼자 남아 공간이 빈다 -->
+            <div class="filter-stats-row">
+            <div class="setting-group filter-stats-main">
+                <label class="setting-label" id="labelColorHighlight"><span class="lang-kr">컬러 강조</span><span
+                        class="lang-en">Color Highlight</span></label>
+                <div class="checkbox-group" role="group" aria-labelledby="labelColorHighlight">
+                    <div class="checkbox-item" data-bind="toggle-filter" data-filter="colorLearning">
+                        <div class="checkbox" id="filterColorLearning"></div>
+                        <span class="filter-count-learning" id="textLearningWords"><span class="lang-kr">학습중
+                                단어</span><span class="lang-en">Learning Words</span></span>
+                    </div>
+                    <div class="checkbox-item" data-bind="toggle-filter" data-filter="colorWrong">
+                        <div class="checkbox" id="filterColorWrong"></div>
+                        <span class="filter-count-star" id="textStarWords"><span class="lang-kr">별표
+                                단어</span><span class="lang-en">Star Words</span></span>
+                    </div>
+                    <div class="checkbox-item" data-bind="toggle-filter" data-filter="colorSafe">
+                        <div class="checkbox" id="filterColorSafe"></div>
+                        <span class="filter-count-safe" id="textSafeWords"><span class="lang-kr">안정권
+                                단어</span><span class="lang-en">Safe Words</span></span>
+                    </div>
+                </div>
+            </div>
+            <div class="setting-group filter-stats-side">
+                <label class="setting-label" id="labelOtherOptionsFilter"><span class="lang-kr">기타 옵션</span><span
+                        class="lang-en">Other Options</span></label>
+                <div class="checkbox-group" role="group" aria-labelledby="labelOtherOptionsFilter">
+                    <div class="checkbox-item" data-bind="toggle-filter" data-filter="autoSpeak">
+                        <div class="checkbox checked" id="filterAutoSpeak"></div>
+                        <span id="textAutoSpeak"><span class="lang-kr">자동 발음</span><span class="lang-en">Auto
+                                Speak</span></span>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SRS 설정 팝업 -->
+    <div class="popup-overlay" id="srsSettingsPopup" data-overlay-close="srsSettingsPopup">
+        <div class="popup" role="dialog" aria-modal="true" aria-labelledby="titleSRS" tabindex="-1">
+            <div class="popup-header">
+                <div class="popup-title" id="titleSRS">🔄 <span class="lang-kr">SRS 통합 설정</span><span
+                        class="lang-en">SRS Settings</span></div>
+                <button class="popup-close" aria-label="닫기" data-i18n-aria="close" data-close-popup="srsSettingsPopup">×</button>
+            </div>
+
+            <!-- SRS 대시보드: 오늘 복습할 단어 수 + 오늘 들일 새 단어 수(하루 상한 안). SRS 마스터 스위치를 켰을 때만 보인다
+                 (settings_restore_mobile.js의 updateMobileSrsUI). SRS 판정은 스위치를 켠 채 푼 단어 퀴즈로만 한다 — "오늘 복습 퀴즈"가
+                 복습 단어 먼저, 남은 자리에 새 단어로 한 판을 만든다(core/js/srs_common.js getSRSReviewPool). -->
+            <div id="mobileSrsStatusDash"
+                class="srs-due-box">
+                <h4 class="srs-due-title"><span class="lang-kr">📊 오늘 복습</span><span class="lang-en">📊 Today's Review</span></h4>
+                <div class="srs-due-row">
+                    <div>
+                        <div id="mobileSrsDashWrongCount"
+                            class="srs-due-count">0</div>
+                        <div class="setting-hint"><span class="lang-kr">틀린 단어</span><span
+                                class="lang-en">Missed</span></div>
+                    </div>
+                    <div>
+                        <div id="mobileSrsDashWordCount"
+                            class="srs-due-count">0</div>
+                        <div class="setting-hint"><span class="lang-kr">확인할 단어</span><span
+                                class="lang-en">To check</span></div>
+                    </div>
+                    <div>
+                        <div id="mobileSrsDashNewCount"
+                            class="srs-due-count">0</div>
+                        <div class="setting-hint"><span class="lang-kr">오늘 새 단어</span><span
+                                class="lang-en">New today</span></div>
+                    </div>
+                </div>
+                <button class="option-btn srs-review-start" data-bind="start-srs-review-quiz"><span class="lang-kr">📝 오늘 복습 퀴즈</span><span
+                        class="lang-en">📝 Today's Review Quiz</span></button>
+                <div class="setting-hint space-top-6"><span class="lang-kr">틀린 단어 → 확인할 단어 → 남은 자리에 새 단어 순으로 퀴즈 한 판(문제 수는 퀴즈 설정). 퀴즈로 풀어야 기록됩니다.</span><span
+                        class="lang-en">Missed words, then words to check, then new words fill the rest (question count from Quiz settings). Only quiz answers are recorded.</span></div>
+            </div>
+
+            <div class="setting-group srs-master-group">
+                <div class="srs-master-row">
+                    <label class="setting-label srs-master-label" id="labelSrsMaster"><span
+                            class="lang-kr">SRS 기록 활성화 (마스터)</span><span class="lang-en">Enable SRS
+                            (Master)</span></label>
+                    <div class="checkbox-item no-margin" data-bind="toggle-srs-master" aria-labelledby="labelSrsMaster">
+                        <div class="checkbox" id="mobileSrsToggle"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="mobileSrsDetailPanel" class="srs-detail-panel">
+                <!-- 모드별 SRS 오버레이(방식/대상 모드 체크박스)는 두지 않는다 — SRS 판정은
+                     스위치를 켠 단어 퀴즈 하나뿐이다(core/js/srs_common.js 머리말). -->
+                <div class="setting-group">
+                    <label class="setting-label" id="labelReviewTarget"><span class="lang-kr">복습 대상</span><span
+                            class="lang-en">Review Target</span></label>
+                    <div class="checkbox-group" role="group" aria-labelledby="labelReviewTarget">
+                        <div class="checkbox-item" data-bind="toggle-srs-filter" data-filter="srsNewOnly">
+                            <div class="checkbox checked" id="srsNewOnly"></div>
+                            <span id="textSrsNewOnly"><span class="lang-kr">새 단어 포함</span><span class="lang-en">Include
+                                    New Words</span></span>
+                        </div>
+                        <div class="checkbox-item" data-bind="toggle-srs-filter" data-filter="srsHardOnly">
+                            <div class="checkbox" id="srsHardOnly"></div>
+                            <!-- 순서를 앞당기는 게 아니라 SRS에서 자주 틀린 단어(srsW>=3)를 복습일 전에도 목록에 넣는다(core/js/srs_common.js getSRSItems).
+                                 저장 키 srsHardOnly는 옛 이름 그대로 둔다. -->
+                            <span id="textSrsHardOnly"><span class="lang-kr">자주 틀린 단어는 항상 포함 (3번 이상)</span><span class="lang-en">Always
+                                    Include Often-Missed Words (3+)</span></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="setting-group">
+                    <!-- 하루에 새로 들일 새 단어 상한. 복습량은 대략 하루 새 단어 수의 10배까지 늘어나므로 기본 10. -->
+                    <label class="setting-label" id="labelSrsNewPerDay"><span class="lang-kr">하루 새 단어</span><span
+                            class="lang-en">New Words per Day</span></label>
+                    <div class="btn-grid" role="group" aria-labelledby="labelSrsNewPerDay">
+                        <button class="option-btn" id="srsNew5" data-bind="set-srs-new-per-day" data-n="5">5</button>
+                        <button class="option-btn active" id="srsNew10" data-bind="set-srs-new-per-day" data-n="10">10</button>
+                        <button class="option-btn" id="srsNew20" data-bind="set-srs-new-per-day" data-n="20">20</button>
+                    </div>
+                    <div class="setting-hint space-top-6"><span class="lang-kr">하루 복습량은 대략 이 수의 10배까지 늘어납니다.</span><span
+                            class="lang-en">Daily reviews grow to roughly 10× this number.</span></div>
+                </div>
+                <div class="setting-group">
+                    <!-- 값(easeMode)은 새 단어의 시작 ease다 — 이미 ease가 있는 단어는 바뀌지 않는다(core/js/srs_common.js updateSRS).
+                         "빠름/느림" 라벨은 쓰지 않는다 — "복습이 빨리 온다"와 "간격이 빨리 는다"로 정반대로 읽힌다. 그래서 복습 빈도 + 대략의 간격으로 적는다.
+                         간격 숫자는 정답 ease +0.05, 상한 3.0 기준 근사치. "가끔 복습"(3.0)은 처음부터 상한이라 맞혀도 ease가 더 오르지 않는다(의도). -->
+                    <label class="setting-label" id="labelIntervalMultiplier"><span class="lang-kr">간격 배율</span><span
+                            class="lang-en">Interval Multiplier</span></label>
+                    <div class="btn-grid" role="group" aria-labelledby="labelIntervalMultiplier">
+                        <button class="option-btn" id="easeFast" data-bind="set-ease-mode" data-ease="2.0"><span
+                                id="easeFastText"><span class="lang-kr">자주 복습</span><span
+                                    class="lang-en">Often</span></span><br><span class="ease-seq">2→4→9→20<span class="lang-kr">일</span><span class="lang-en">d</span>…</span></button>
+                        <button class="option-btn active" id="easeNormal" data-bind="set-ease-mode"
+                            data-ease="2.5"><span id="easeNormalText"><span class="lang-kr">보통</span><span
+                                    class="lang-en">Normal</span></span><br><span class="ease-seq">3→8→21→57<span class="lang-kr">일</span><span class="lang-en">d</span>…</span></button>
+                        <button class="option-btn" id="easeSlow" data-bind="set-ease-mode" data-ease="3.0"><span
+                                id="easeSlowText"><span class="lang-kr">가끔 복습</span><span
+                                    class="lang-en">Rarely</span></span><br><span class="ease-seq">3→9→27→81<span class="lang-kr">일</span><span class="lang-en">d</span>…</span></button>
+                    </div>
+                    <div class="setting-hint space-top-6" id="textEaseHint">
+                        <span class="lang-kr">새로 배우는 단어부터 적용됩니다.</span>
+                        <span class="lang-en">Applies to newly learned words only.</span>
+                    </div>
+                </div>
+                <div class="setting-group">
+                    <!-- 틀리면 내일 다시 → 내일 맞히면 틀리기 전 간격 × 이 비율로 복귀(최소 2일). core/js/srs_common.js updateSRS 참고. -->
+                    <label class="setting-label" id="labelFailureReduction"><span class="lang-kr">실패 시 감소</span><span
+                            class="lang-en">Failure Reduction</span></label>
+                    <div class="btn-grid" role="group" aria-labelledby="labelFailureReduction">
+                        <button class="option-btn" id="lapseReset" data-bind="set-lapse-mode"
+                            data-lapse="0.0"><span id="lapseResetText"><span class="lang-kr">처음부터</span><span
+                                    class="lang-en">Restart</span></span><br><span id="lapseResetSub"><span
+                                    class="lang-kr">(2일)</span><span class="lang-en">(2d)</span></span></button>
+                        <button class="option-btn active" id="lapse30" data-bind="set-lapse-mode" data-lapse="0.3">30%<br><span
+                                id="lapse30Text"><span class="lang-kr">복귀</span><span
+                                    class="lang-en">Return</span></span></button>
+                        <button class="option-btn" id="lapse50" data-bind="set-lapse-mode" data-lapse="0.5">50%<br><span
+                                id="lapse50Text"><span class="lang-kr">복귀</span><span
+                                    class="lang-en">Return</span></span></button>
+                    </div>
+                    <div class="setting-hint space-top-6" id="textLapseHint">
+                        <span class="lang-kr">틀리면 다음 날 다시 나오고, 그때 맞히면 틀리기 전 간격의 이 비율로 돌아갑니다(기본 30%). 업데이트 후 실패 시 감소 설정을 확인하세요.</span>
+                        <span class="lang-en">A missed word comes back the next day; if you get it right then, it returns to this share of its previous interval (default 30%). After updating, please check the Failure Reduction setting.</span>
+                    </div>
+                </div>
+            </div>
+        </div> <!-- mobileSrsDetailPanel 닫기 -->
+    </div>
+
+    <!-- 회화 설정 팝업 -->
+    <div class="popup-overlay" id="dialogSettingsPopup" data-overlay-close="dialogSettingsPopup">
+        <div class="popup" role="dialog" aria-modal="true" aria-labelledby="titleDialog" tabindex="-1">
+            <div class="popup-header">
+                <div class="popup-title" id="titleDialog">💬 <span class="lang-kr">회화 설정</span><span
+                        class="lang-en">Dialog Settings</span></div>
+                <button class="popup-close" aria-label="닫기" data-i18n-aria="close" data-close-popup="dialogSettingsPopup">×</button>
+            </div>
+            <div class="setting-group">
+                <label class="setting-label" id="labelDialogFilter"><span class="lang-kr">필터</span><span
+                        class="lang-en">Filter</span></label>
+                <div class="checkbox-group" role="group" aria-labelledby="labelDialogFilter">
+                    <div class="checkbox-item" data-bind="toggle-filter" data-filter="dialogStarOnly">
+                        <div class="checkbox" id="filterDialogStarOnly"></div>
+                        <span id="textDialogStarOnly"><span class="lang-kr">★ 표시한 문장만 보기</span><span
+                                class="lang-en">Starred Sentences Only</span></span>
+                    </div>
+                    <div class="checkbox-item" data-bind="toggle-filter" data-filter="dialogAutoSpeak">
+                        <div class="checkbox checked" id="filterDialogAutoSpeak"></div>
+                        <span id="textDialogAutoSpeak"><span class="lang-kr">컴퓨터 턴 자동 발음</span><span
+                                class="lang-en">Auto Speak Computer Turn</span></span>
+                    </div>
+                </div>
+            </div>
+            <div class="setting-group">
+                <label class="setting-label" id="labelRoleSettings"><span class="lang-kr">역할 설정</span><span
+                        class="lang-en">Role Settings</span></label>
+                <div role="group" aria-labelledby="labelRoleSettings" class="dlg-role-row">
+                    <div class="dlg-role-col">
+                        <label class="dlg-label-a" id="labelRoleA" for="dialogRoleA"><span
+                                class="lang-kr">A 역할 (컴퓨터)</span><span class="lang-en">Role A (Computer)</span></label>
+                        <select id="dialogRoleA"
+                            class="set-field-under">
+                            <option value="A">A</option>
+                            <option value="B">B</option>
+                        </select>
+                    </div>
+                    <div class="dlg-role-col">
+                        <label class="dlg-label-b" id="labelRoleB" for="dialogRoleB"><span
+                                class="lang-kr">B 역할 (나)</span><span class="lang-en">Role B (Me)</span></label>
+                        <select id="dialogRoleB"
+                            class="set-field-under">
+                            <option value="B">B</option>
+                            <option value="A">A</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="setting-group" role="group" aria-labelledby="labelWaitTime">
+                <label class="setting-label" id="labelWaitTime"><span class="lang-kr">대기 시간 설정</span><span
+                        class="lang-en">Wait Time Settings</span></label>
+                <div class="set-row">
+                    <label class="set-label-14" id="labelCompWait" for="dialogCompSpeed"><span class="lang-kr">컴퓨터 대기 (초)</span><span
+                            class="lang-en">Computer Wait (sec)</span></label>
+                    <div class="set-input-row">
+                        <input type="number" id="dialogCompSpeed" value="3.0" step="0.5" min="0" max="10"
+                            class="set-field-flex">
+                        <span class="set-unit-note"><span class="lang-kr">(0 =
+                                수동)</span><span class="lang-en">(0 = manual)</span></span>
+                    </div>
+                </div>
+                <div>
+                    <label class="set-label-14" id="labelUserWait" for="dialogUserSpeed"><span class="lang-kr">사용자 대기 (초)</span><span
+                            class="lang-en">User Wait (sec)</span></label>
+                    <div class="set-input-row">
+                        <input type="number" id="dialogUserSpeed" value="3.0" step="0.5" min="0" max="10"
+                            class="set-field-flex">
+                        <span class="set-unit-note"><span class="lang-kr">(0 =
+                                수동)</span><span class="lang-en">(0 = manual)</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 👁 보기 방식(연습): 컴퓨터 차례/내 차례 각각 "원문+해석 / 해석만 / 블라인드"를 고른다.
+                 기본(원문+해석)이면 가리지 않는다. 해석만/블라인드면 원문을 가린 채 시작해서
+                 (컴퓨터 차례는 소리를 들려주고, 내 차례는 말하는 시간을 준 뒤) 원문을 공개한다.
+                 시간 규칙은 core/js/dialog_timing_common.js, 실행은 js/dialog_flow.js. -->
+            <div class="setting-group" role="group" aria-labelledby="labelViewMode">
+                <label class="setting-label" id="labelViewMode"><span class="lang-kr">보기 방식 (연습)</span><span
+                        class="lang-en">View Mode (Practice)</span></label>
+                <div class="set-row">
+                    <label class="dlg-label-a" for="dialogViewComp"><span class="lang-kr">컴퓨터 차례</span><span
+                            class="lang-en">Computer's turn</span></label>
+                    <select id="dialogViewComp"
+                        class="set-field-under">
+                        <option value="both" id="viewCompBoth">원문 + 해석</option>
+                        <option value="transOnly" id="viewCompTrans">해석만 (원문 가림)</option>
+                        <option value="blind" id="viewCompBlind">블라인드 (소리만)</option>
+                    </select>
+                </div>
+                <div class="set-row">
+                    <label class="dlg-label-b" for="dialogViewUser"><span class="lang-kr">내 차례</span><span
+                            class="lang-en">My turn</span></label>
+                    <select id="dialogViewUser"
+                        class="set-field-under">
+                        <option value="both" id="viewUserBoth">원문 + 해석</option>
+                        <option value="transOnly" id="viewUserTrans">해석만 (원문 가림)</option>
+                        <option value="blind" id="viewUserBlind">블라인드 (소리만)</option>
+                    </select>
+                </div>
+                <div class="set-row">
+                    <label class="set-label-14" for="dialogRevealWait"><span class="lang-kr">원문 공개 후 대기 (초)</span><span
+                            class="lang-en">Wait after reveal (sec)</span></label>
+                    <div class="set-input-row">
+                        <input type="number" id="dialogRevealWait" value="1.5" step="0.5" min="0" max="10"
+                            class="set-field-flex">
+                    </div>
+                </div>
+                <div>
+                    <label class="set-label-14" for="dialogAutoLength"><span class="lang-kr">내 차례 대기 자동 연장</span><span
+                            class="lang-en">Auto-extend my wait</span></label>
+                    <select id="dialogAutoLength"
+                        class="set-field-under">
+                        <option value="1" id="autoLenOn">문장이 길면 늘림 (대기 초는 최소값)</option>
+                        <option value="0" id="autoLenOff">항상 같은 초수</option>
+                    </select>
+                </div>
+                <div class="setting-hint space-top-8">
+                    <span class="lang-kr">자동 진행에서 영어 소리는 끝까지 나온 뒤 위 대기 시간을 센다. 대기 0초는 수동(Enter / 원문 보기 버튼으로 한 단계씩).</span><span
+                        class="lang-en">In auto mode the wait is counted after the English audio finishes. A wait of 0 means manual (Enter / Show Text, one step at a time).</span>
+                </div>
+            </div>
+
+            <!-- 🔤 구간(/) 분할 재생 설정 -->
+            <div class="setting-group" role="group" aria-labelledby="labelSegSettings">
+                <label class="setting-label" id="labelSegSettings"><span class="lang-kr">구간(/) 분할 재생</span><span
+                        class="lang-en">Segment (/) Playback</span></label>
+                <label class="set-check-label">
+                    <input type="checkbox" id="segAutoAdvance" checked class="set-check-20">
+                    <span id="textSegAutoAdvance"><span class="lang-kr">구간 자동진행</span><span class="lang-en">Auto-advance
+                            segments</span></span>
+                </label>
+                <div class="setting-hint space-top-6" id="textSegAutoAdvanceDesc">
+                    <span class="lang-kr">켜짐 = 구간을 이어서 자동 재생 / 꺼짐 = 구간마다 정지, 🔊 다시 탭하면 다음 구간 재생. 문장에 '/'가 있으면 칩 형태로 표시되며
+                        칩을 탭하면 그 구간만 반복해서 들을 수 있습니다.</span>
+                    <span class="lang-en">On = play segments back-to-back / Off = pause after each segment, tap 🔊
+                        again for the next one. Sentences with '/' show as tappable chips — tap any chip to repeat
+                        just that part.</span>
+                </div>
+            </div>
+
+            <!-- 🎧 쉐도잉 모드 설정 -->
+            <div class="setting-group shadow-box" role="group" aria-labelledby="labelShadowingMode">
+                <label class="setting-label" id="labelShadowingMode"><span class="lang-kr">쉐도잉 모드</span><span
+                        class="lang-en">Shadowing Mode</span></label>
+
+                <div class="set-row">
+                    <label class="set-check-label">
+                        <input type="checkbox" id="shadowingMode" class="set-check-20">
+                        <span id="textShadowingActivate"><span class="lang-kr">쉐도잉 활성화 (AB 모두 컴퓨터가 읽음)</span><span
+                                class="lang-en">Activate Shadowing (Computer reads both A &amp; B)</span></span>
+                    </label>
+                </div>
+
+                <div class="set-row">
+                    <label class="set-label-14" id="labelShadowMyTime" for="shadowMyTime"><span class="lang-kr">내 따라읽기 시간
+                            (초)</span><span class="lang-en">My Follow-Read Time (sec)</span></label>
+                    <div class="set-input-row">
+                        <input type="number" id="shadowMyTime" value="3.0" step="0.5" min="0" max="30"
+                            class="set-field-flex-alt">
+                        <span class="set-unit-note"><span class="lang-kr">(0 =
+                                자동진행 없음, 방향키로 이동)</span><span class="lang-en">(0 = no auto-advance, use arrow keys)</span></span>
+                    </div>
+                </div>
+
+                <div class="set-row">
+                    <label class="set-label-14" id="labelShadowABLoop"><span class="lang-kr">A-B 반복횟수</span><span class="lang-en">A-B Repeat Count</span></label>
+                    <div role="group" aria-labelledby="labelShadowABLoop" class="shadow-loop-row">
+                        <label class="shadow-loop-label">
+                            <input type="checkbox" id="shadowLoop" class="set-check-20">
+                            <span id="textShadowLoopUse"><span class="lang-kr">반복 사용</span><span class="lang-en">Use
+                                    Repeat</span></span>
+                        </label>
+                        <div class="shadow-loop-count">
+                            <input type="number" id="shadowLoopCount" value="2" step="1" min="0"
+                                class="shadow-loop-input">
+                            <span class="set-unit-note" id="textShadowLoopUnit"><span
+                                    class="lang-kr">회 (0=무한)</span><span class="lang-en">times (0=∞)</span></span>
+                        </div>
+                    </div>
+                    <div class="setting-hint space-top-4"
+                        id="textShadowLoopDesc"><span class="lang-kr">체크 OFF=반복없음 / 0=무한 / 숫자=해당 횟수만큼 반복 후 다음
+                            세트</span><span class="lang-en">OFF=no repeat / 0=infinite / number=repeat N times then next
+                            set</span></div>
+                </div>
+
+                <div class="set-row">
+                    <label class="set-label-14" id="labelShadowRate" for="shadowRate"><span class="lang-kr">읽기 속도</span><span
+                            class="lang-en">Reading Speed</span></label>
+                    <div class="set-input-row">
+                        <input type="number" id="shadowRate" value="1.0" step="0.05" min="0.5" max="2.0"
+                            class="set-field-flex-alt">
+                    </div>
+                </div>
+
+                <div class="setting-hint shadow-note"
+                    id="textShadowingTip">
+                    <span class="lang-kr">💡 쉐도잉 ON이면 A와 B를 모두 컴퓨터가 읽습니다.<br>
+                        화면 표시(AB 동시/순차)는 기존 설정을 사용합니다.</span><span class="lang-en">💡 When Shadowing is ON, the computer
+                        reads both A and B.<br>
+                        Screen display (simultaneous/sequential) uses existing settings.</span>
+                </div>
+
+                <button id="shadowFinishBtn" class="action-btn shadow-finish-btn"
+                    style="display: none;"
+                    data-bind="finish-shadowing">
+                    <span class="lang-kr">마무리</span><span class="lang-en">Finish</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TTS 설정 팝업 -->
+    <div class="popup-overlay" id="ttsSettingsPopup" data-overlay-close="ttsSettingsPopup">
+        <div class="popup" role="dialog" aria-modal="true" aria-labelledby="titleTTS" tabindex="-1">
+            <div class="popup-header">
+                <div class="popup-title" id="titleTTS">🎤 <span class="lang-kr">음성 설정</span><span class="lang-en">TTS
+                        Settings</span></div>
+                <button class="popup-close" aria-label="닫기" data-i18n-aria="close" data-close-popup="ttsSettingsPopup">×</button>
+            </div>
+            <div class="setting-group">
+                <label class="setting-label" for="studyLangSelect"><span class="lang-kr">학습 언어</span><span
+                        class="lang-en">Study Language</span></label>
+                <select id="studyLangSelect" data-change="changeStudyLanguage"
+                    class="set-field">
+                    <option value="en">🇺🇸 English</option>
+                    <option value="ko">🇰🇷 한국어</option>
+                    <option value="es">🇪🇸 Español</option>
+                    <option value="fr">🇫🇷 Français</option>
+                    <option value="de">🇩🇪 Deutsch</option>
+                    <option value="it">🇮🇹 Italiano</option>
+                    <option value="pt">🇵🇹 Português</option>
+                    <option value="ru">🇷🇺 Русский</option>
+                    <option value="zh">🇨🇳 中文</option>
+                    <option value="ja">🇯🇵 日本語</option>
+                    <option value="ar">🇸🇦 العربية</option>
+                    <option value="hi">🇮🇳 हिन्दी</option>
+                </select>
+            </div>
+            <div class="setting-group">
+                <label class="setting-label" id="labelVoice" for="voiceSelect"><span class="lang-kr">음성 선택</span><span
+                        class="lang-en">Voice Selection</span></label>
+                <select id="voiceSelect"
+                    class="set-field"></select>
+                <!-- 음성 진단: 폰에서는 콘솔을 못 열어서, 짧은 문장을 실제로 읽혀 보고 결과를 글로 보여 준다(TTSCore.selfTest). -->
+                <button type="button" id="ttsDiagBtn" class="option-btn tts-diag-btn">🔍 <span class="lang-kr">음성 진단</span><span class="lang-en">Voice diagnosis</span></button>
+                <div id="ttsDiagOut" role="status" class="tts-diag-out" style="display: none;"></div>
+            </div>
+            <div class="setting-group">
+                <label class="setting-label" id="labelTTSSpeed" for="ttsRate"><span class="lang-kr">속도</span><span
+                        class="lang-en">Speed</span></label>
+                <input type="range" id="ttsRate" min="0.5" max="2.0" step="0.1" value="1.0" class="slider">
+                <div class="slider-value" id="ttsRateValue">1.0</div>
+            </div>
+            <div class="setting-group">
+                <label class="setting-label" id="labelTTSPitch" for="ttsPitch"><span class="lang-kr">피치</span><span
+                        class="lang-en">Pitch</span></label>
+                <input type="range" id="ttsPitch" min="0.5" max="2.0" step="0.1" value="1.0" class="slider">
+                <div class="slider-value" id="ttsPitchValue">1.0</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 회화 "문장 이동" 팝업 — F키 되감기(restartCurrentDialogLine)와 짝을 이루는
+         기능. 전체 대사를 스크롤 가능한 목록으로 보여주고 탭하면 그 줄로 바로
+         이동+재생한다(js/dialog_controls.js의 jumpToDialogLine). -->
+    <div class="popup-overlay" id="dialogJumpPopup" data-overlay-close="dialogJumpPopup">
+        <div class="popup" role="dialog" aria-modal="true" aria-labelledby="titleDialogJump" tabindex="-1">
+            <div class="popup-header">
+                <div class="popup-title" id="titleDialogJump">📜 <span class="lang-kr">문장 이동</span><span class="lang-en">Jump to Line</span>
+                </div>
+                <button class="popup-close" aria-label="닫기" data-i18n-aria="close" data-close-popup="dialogJumpPopup">×</button>
+            </div>
+            <div class="setting-hint space-bottom-10">
+                <span class="lang-kr">원하는 문장을 탭하면 그 줄로 이동해서 처음부터 재생합니다. (되감기 단축키: F)</span>
+                <span class="lang-en">Tap a line to jump there and play it from the start. (Restart shortcut: F)</span>
+            </div>
+            <input type="text" id="dialogJumpSearchInput" class="vocab-search-input space-bottom-10" autocomplete="off"
+                data-input="onDialogJumpSearchInput" placeholder="원문/해석 검색 (전체 목록 중에서 찾기)" data-i18n-ph="phDialogJumpSearch">
+            <div id="dialogJumpList"></div>
+        </div>
+    </div>
+
+    <!-- 📝 헤더 한 줄 메시지 팝업 — 저장하면 이전 메시지는 지워지고 이 메시지만 남는다(core/js/header_message_common.js). -->
+    <div class="popup-overlay" id="headerMessagePopup" data-overlay-close="headerMessagePopup">
+        <div class="popup" role="dialog" aria-modal="true" aria-labelledby="titleHeaderMessage" tabindex="-1">
+            <div class="popup-header">
+                <div class="popup-title" id="titleHeaderMessage">📝 <span class="lang-kr">한 줄 메시지</span><span
+                        class="lang-en">One-line message</span></div>
+                <button class="popup-close" aria-label="닫기" data-i18n-aria="close" data-close-popup="headerMessagePopup">×</button>
+            </div>
+            <div class="setting-group">
+                <input type="text" id="headerMessageInput" class="vocab-search-input" autocomplete="off" maxlength="40"
+                    placeholder="오늘의 목표나 다짐 (최대 40자)" data-i18n-ph="phHeaderMessage" aria-label="한 줄 메시지" data-i18n-aria="ariaHeaderMessage">
+                <label class="hmsg-show-label">
+                    <input type="checkbox" id="headerMessageShow" class="set-check-18-fixed">
+                    <span><span class="lang-kr">제목 대신 메시지 보이기</span><span class="lang-en">Show the message instead of the title</span></span>
+                </label>
+                <div class="setting-hint space-top-8">
+                    <span class="lang-kr">새 메시지를 저장하면 이전 메시지는 지워집니다. 비워서 저장하면 메시지가 삭제되고 제목이 보입니다.</span>
+                    <span class="lang-en">Saving a new message replaces the old one. Save it empty to delete it and show the title again.</span>
+                </div>
+            </div>
+            <div class="hmsg-btn-row">
+                <button type="button" class="action-btn hmsg-save-btn" id="headerMessageSave"><span
+                        class="lang-kr">저장</span><span class="lang-en">Save</span></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🔎 단어 검색 팝업 — 철자와 표식("(N3)" 같은 괄호 텍스트) 모두 이 입력창
+         하나로 찾는다(단어/뜻 문자열에 포함되는지로 판단하므로 표식도 그 안에
+         포함돼 있어 별도 UI 없이 그대로 검색된다). 결과 리스트 UI와
+         "이 결과로 깜박이/퀴즈 시작" 액션은 js/vocab_search_ui.js가 전담한다. -->
+    <div class="popup-overlay" id="vocabSearchPopup" data-overlay-close="vocabSearchPopup">
+        <div class="popup" role="dialog" aria-modal="true" aria-labelledby="titleVocabSearch" tabindex="-1">
+            <div class="popup-header">
+                <div class="popup-title" id="titleVocabSearch">🔎 <span class="lang-kr">단어 검색</span><span
+                        class="lang-en">Word Search</span></div>
+                <button class="popup-close" aria-label="닫기" data-i18n-aria="close" data-close-popup="vocabSearchPopup">×</button>
+            </div>
+
+            <div class="setting-group">
+                <label class="setting-label" for="vocabSearchInput"><span class="lang-kr">검색</span><span
+                        class="lang-en">Search</span></label>
+                <input type="text" id="vocabSearchInput" class="vocab-search-input" autocomplete="off"
+                    data-input="onVocabSearchInput"
+                    placeholder="1글자 이상 입력" data-i18n-ph="phVocabSearch">
+                <div id="vocabSearchHint" class="setting-hint space-top-4">
+                    <span class="lang-kr">한 글자만 입력하면 그 글자로 시작하는 단어만, 두 글자 이상이면 단어 시작 일치를 우선으로 단어/뜻에 포함된 것까지 찾습니다. "(N3)"처럼 표식을 그대로 입력해도 찾을 수 있고, "(N5) (N4) (N3)" 또는 "N5 N4 N3"처럼 표식을 여러 개 입력하면 그중 하나라도 붙은 단어를 한 번에 모아줍니다. 한 글자씩 띄어서 여러 개 입력하면("a b c") 그 글자들로 시작하는 단어를 한 번에 모아줍니다.</span>
+                    <span class="lang-en">A single letter finds only words starting with it; two or more letters also match anywhere in the word/meaning. You can also type a tag like "(N3)" directly, or several tags like "(N5) (N4) (N3)" or "N5 N4 N3" to gather words carrying any of them. Type several single letters separated by spaces ("a b c") to gather words starting with any of them.</span>
+                </div>
+                <!-- 통합검색: 열려있는 것뿐 아니라 "저장된 리스트"(단어장/회화) 전체를 찾는다(js/vocab_search_ui.js가
+                     vocab_search_common.js의 searchAllLists를 부른다). 결과에 출처 파일명이 같이 뜨고, 탭하면 그 리스트로
+                     전환 후 이동한다. 여러 리스트에 걸친 결과를 한 번에 깜박이/퀴즈로 묶어 시작하는 기능은 없다
+                     (비활성 리스트 항목은 학습 기록이 저장될 곳이 없다 — vocab_search_ui.js의 _activateAllListsResult 주석 참고). -->
+                <label class="vs-all-lists-label">
+                    <input type="checkbox" id="vocabSearchAllLists" data-change="onVocabSearchAllListsToggle" class="set-check-18">
+                    <span class="lang-kr">저장된 리스트·참고자료 전체에서 찾기</span><span class="lang-en">Search across all saved lists and references</span>
+                </label>
+            </div>
+
+            <div class="setting-group">
+                <div id="vocabSearchResults" class="vocab-search-results">
+                    <div class="vs-empty-note">
+                        <span class="lang-kr">철자를 입력해보세요. 한 글자만 입력하면 그 글자로 시작하는 단어를 찾습니다.</span>
+                        <span class="lang-en">Type a spelling. A single letter finds words starting with it.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 북마크: 결과 옆 ☆로 골라 담은 문장을 새 리스트로 만든다(js/vocab_search_ui.js,
+                 core/js/search_bookmark_common.js). 카드의 ★와 별개이고 다른 리스트의 학습 기록은
+                 건드리지 않는다 — 문장 내용만 복사해 새 리스트를 만든다. -->
+            <div id="vocabBookmarkBar" class="vocab-bm-bar">
+                <div class="vocab-bm-title">📌 <span class="lang-kr">북마크</span><span class="lang-en">Bookmarks</span>
+                    <b id="vocabBmCount">0</b></div>
+                <!-- 여러 개 한꺼번에: 지금 결과(필터 적용) 전체 담기/빼기, 담아 둔 북마크 목록 보기(거기서 ★로 하나씩 빼기). -->
+                <div class="vocab-bm-buttons vocab-bm-tools">
+                    <button type="button" class="vocab-bm-tool" id="btnVocabBmAll" disabled><span
+                            class="lang-kr">☆ 결과 전체 담기</span><span class="lang-en">☆ Bookmark all results</span></button>
+                    <button type="button" class="vocab-bm-tool" id="btnVocabBmView" aria-pressed="false"><span
+                            class="lang-kr">📋 북마크 보기</span><span class="lang-en">📋 View bookmarks</span></button>
+                </div>
+                <div class="vocab-bm-buttons">
+                    <button type="button" class="action-btn btn-teal" id="btnVocabBmCreate" disabled><span
+                            class="lang-kr">📌 북마크로 새 리스트 만들기</span><span class="lang-en">📌 Make a list from bookmarks</span></button>
+                    <button type="button" class="vocab-bm-clear" id="btnVocabBmClear" disabled><span
+                            class="lang-kr">비우기</span><span class="lang-en">Clear</span></button>
+                </div>
+                <!-- 이미 만든 리스트 뒤에 이어 붙이기: 리스트를 고르는 창(js/vocab_search_ui.js가 열 때마다 채운다). -->
+                <button type="button" class="action-btn vs-bm-append-btn" id="btnVocabBmAppend" disabled><span
+                        class="lang-kr">➕ 기존 리스트에 추가</span><span class="lang-en">➕ Add to an existing list</span></button>
+                <div id="vocabBmPicker" class="vocab-bm-picker" hidden></div>
+                <div class="vocab-bm-hint"><span class="lang-kr">결과 오른쪽 ☆를 누르면 담기고, 다시 누르면 빠집니다. 여러 번 검색하며 여러 리스트의 문장을 모아도 됩니다.</span><span
+                        class="lang-en">Tap ☆ beside a result to bookmark it; tap again to remove. You can search several times and collect sentences from different lists.</span></div>
+            </div>
+
+            <div id="vocabSearchActions" class="vocab-search-actions" hidden>
+                <div class="setting-group space-bottom-8">
+                    <label class="setting-label" for="vocabSearchLimitCount">
+                        <span class="lang-kr">사용할 개수</span><span class="lang-en">Count to use</span>
+                    </label>
+                    <input type="number" id="vocabSearchLimitCount" class="vocab-search-input" min="1" step="1"
+                        placeholder="비워두면 깜박이는 전체, 퀴즈는 기존 문제 수 설정을 따름" data-i18n-ph="phVocabSearchLimit">
+                    <div class="setting-hint space-top-4">
+                        <span class="lang-kr">채우면 검색 결과 중 이 개수만 뽑아서(깜박이=랜덤재생, 퀴즈=섞기 설정을 따름) 시작합니다. 결과가 더 많으면 "시작"을 다시 누를 때마다 다음 구간으로 이어서 진행되고, 끝까지 다 쓰면 처음부터 다시 돕니다(새로 검색하면 리셋).</span>
+                        <span class="lang-en">If set, only this many are picked (following the study/quiz shuffle setting). If there are more results than that, pressing "start" again continues into the next chunk, wrapping back to the beginning once you've gone through them all (resets on a new search).</span>
+                    </div>
+                </div>
+                <button type="button" class="action-btn vs-start-study-btn" id="btnVocabStudyStart" data-bind="start-vocab-study"><span class="lang-kr">🃏 이 결과로 깜박이 시작</span><span
+                        class="lang-en">🃏 Study These</span> (<span id="vocabResultCountStudy">0</span>)</button>
+                <button type="button" class="action-btn vs-start-quiz-btn" id="btnVocabQuizStart" data-bind="start-vocab-quiz"><span class="lang-kr">❓ 이 결과로 퀴즈 시작</span><span
+                        class="lang-en">❓ Quiz These</span> (<span id="vocabResultCountQuiz">0</span>)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 독해/영작 설정 팝업 -->
+    <div class="popup-overlay" id="readingPopup" data-overlay-close="readingPopup">
+        <div class="popup" role="dialog" aria-modal="true" aria-labelledby="titleReading" tabindex="-1">
+            <div class="popup-header">
+                <div class="popup-title" id="titleReading">🎓 <span class="lang-kr">독해/영작 설정</span><span
+                        class="lang-en">Reading/Writing Settings</span></div>
+                <button class="popup-close" aria-label="닫기" data-i18n-aria="close" data-close-popup="readingPopup">×</button>
+            </div>
+            <div class="setting-group">
+                <label class="setting-label" id="labelStudyMode" for="readingMode"><span class="lang-kr">학습 모드</span><span
+                        class="lang-en">Study Mode</span></label>
+                <select id="readingMode" data-change="updateReadingMode"
+                    class="set-field set-field-mb12">
+                    <option value="off" id="readingOff">꺼짐</option>
+                    <option value="eng-kor" id="readingEngKor">독해모드 (앞→뒤)</option>
+                    <option value="kor-eng" id="readingKorEng">영작모드 (뒤→앞)</option>
+                    <option value="kor-eng-type" id="readingKorEngType">영작모드 - 타이핑 연습</option>
+                </select>
+            </div>
+            <div class="setting-group" id="thinkTimeContainer" style="display: none;">
+                <label class="setting-label" id="labelThinkTime" for="thinkTime"><span class="lang-kr">생각 시간 (초)</span><span
+                        class="lang-en">Think Time (sec)</span></label>
+                <select id="thinkTime" data-change="onReadingTimeSelectChange" data-arg="thinkTime"
+                    class="set-field set-field-mb8">
+                    <option value="3">3초</option>
+                    <option value="5">5초</option>
+                    <option value="7" selected>7초</option>
+                    <option value="10">10초</option>
+                    <option value="custom" id="thinkTimeCustomOption">직접입력</option>
+                </select>
+                <input type="number" id="thinkTimeCustomInput" min="0" max="600" step="0.5" placeholder="초 입력 (0=수동, 예: 4.5)" data-i18n-ph="phSecondsManual"
+                    data-input="onReadingTimeCustomInput" data-arg="thinkTime"
+                    class="set-field set-field-mb12" style="display: none;">
+
+                <label class="setting-label" id="labelAnswerTime" for="answerTime"><span class="lang-kr">답 보는 시간 (초)</span><span
+                        class="lang-en">Answer View Time (sec)</span></label>
+                <select id="answerTime" data-change="onReadingTimeSelectChange" data-arg="answerTime"
+                    class="set-field set-field-mb8">
+                    <option value="2">2초</option>
+                    <option value="3" selected>3초</option>
+                    <option value="5">5초</option>
+                    <option value="7">7초</option>
+                    <option value="10">10초</option>
+                    <option value="custom" id="answerTimeCustomOption">직접입력</option>
+                </select>
+                <input type="number" id="answerTimeCustomInput" min="0" max="600" step="0.5" placeholder="초 입력 (0=수동, 예: 4.5)" data-i18n-ph="phSecondsManual"
+                    data-input="onReadingTimeCustomInput" data-arg="answerTime"
+                    class="set-field" style="display: none;">
+            </div>
+            <div class="setting-group" id="readingSoundContainer" style="display: none;">
+                <label class="setting-label" id="labelReadingSound"><span class="lang-kr">소리</span><span class="lang-en">Sound</span></label>
+                <div class="checkbox-group" role="group" aria-labelledby="labelReadingSound">
+                    <div class="checkbox-item" data-bind="toggle-reading-auto-speak" id="readingAutoSpeakItem">
+                        <div class="checkbox checked" id="filterReadingAutoSpeak"></div>
+                        <span id="textReadingAutoSpeak"><span class="lang-kr">영어 자동 발음 (독해/영작 모드)</span><span class="lang-en">Auto Speak English (Reading/Writing Mode)</span></span>
+                    </div>
+                </div>
+            </div>
+            <div class="setting-group" id="typingDirectionContainer" style="display: none;">
+                <label class="setting-label" id="labelTypingDirection" for="typingPracticeDirection"><span class="lang-kr">타이핑 연습 방향</span><span
+                        class="lang-en">Typing Practice Direction</span></label>
+                <select id="typingPracticeDirection" data-change="onTypingPracticeDirectionChange"
+                    class="set-field set-field-mb4">
+                    <option value="kor-eng" id="typingDirKorEng">✍️ 영작 (해석 → 영어 타이핑)</option>
+                    <option value="eng-kor" id="typingDirEngKor">📖 독해 (영어 → 해석 타이핑)</option>
+                </select>
+                <div class="setting-hint">
+                    <span class="lang-kr">방향을 바꾸면 처음 문제부터 다시 시작해요. 버벅임 기록은 영작/독해가 서로 다르게 저장돼요.</span><span
+                        class="lang-en">Switching direction restarts from the first item. Stuck-sentence records are kept separately for writing and reading.</span>
+                </div>
+            </div>
+            <div class="setting-group reading-info-box" id="typingModeInfoContainer" style="display: none;">
+                <p class="setting-hint no-margin">
+                    <span class="lang-kr"><strong>타이핑 연습 모드:</strong><br>
+                        위에서 고른 방향에 따라 <strong>영작</strong>(해석을 보고 영어 입력) 또는
+                        <strong>독해</strong>(영어를 보고 해석 입력)를 연습해요.<br>
+                        자동으로 넘어가지 않으니 편하게 타이핑해보고, 다 쓴 뒤
+                        <strong>정답보기</strong> 버튼으로 대조해보세요.<br>
+                        채점 기능은 없어요 — 스스로 비교하며 학습하는 방식입니다.<br>
+                        (영작 방향에서만) 원문을 보면 발음이 자동으로 한 번 재생되고, 🔊 버튼이나
+                        <strong>Space</strong>바로 몇 번이든 다시 들을 수 있어요.<br>
+                        ⌨️ <strong>키보드로도 진행할 수 있어요:</strong> 입력창에서
+                        <strong>Enter</strong>로 정답보기 → 다음 문제, 정답이 보인 상태에서
+                        <strong>입력창 밖에서 Space</strong>로 반복듣기(영작 방향), 입력창이 비어있을 때
+                        <strong>← →</strong> 방향키로 이전/다음 이동, <strong>Shift+Enter</strong>는 줄바꿈입니다.<br>
+                        🔴 <strong>버벅였다면 S키</strong>로 표시해보세요(입력창 밖에서). 누를 때마다
+                        횟수가 쌓이고 5회부터는 🔴★로 표시돼요. <strong>영작과 독해의 버벅임 기록은
+                        서로 다르게 저장</strong>되고, 필터 팝업에서 각각
+                        <strong>"버벅인 문장만 (영작)"</strong> / <strong>"버벅인 문장만 (독해)"</strong>로
+                        따로 모아 다시 연습할 수 있어요.
+                        현재 문장만 리셋하려면 카드 안 <strong>↺ 버튼</strong>이나 <strong>R키</strong>를,
+                        전체를 한번에 초기화하려면 필터 팝업의 버튼을 쓰세요.</span><span class="lang-en"><strong>Typing Practice Mode:</strong><br>
+                        Depending on the direction chosen above, practice
+                        <strong>writing</strong> (see the translation, type English) or
+                        <strong>reading</strong> (see English, type the translation).<br>
+                        Nothing advances automatically — type at your own pace, then
+                        tap <strong>Show Answer</strong> to compare.<br>
+                        No scoring — this is self-check practice.<br>
+                        (Writing direction only) The pronunciation plays automatically once you
+                        reveal the original, and you can replay it as many times as you like
+                        with the 🔊 button or the <strong>Space</strong> key.<br>
+                        ⌨️ <strong>Keyboard shortcuts:</strong> Press <strong>Enter</strong> in the
+                        input box to reveal the answer, then Enter again for the next item.
+                        Press <strong>Space outside the input box</strong> to replay the audio once revealed (writing direction).
+                        Use <strong>← →</strong> to move when the input is empty, and
+                        <strong>Shift+Enter</strong> for a line break.<br>
+                        🔴 <strong>Struggled with a sentence? Press S</strong> (outside the input box)
+                        to flag it. The count builds up and turns into 🔴★ at 5+.
+                        <strong>Writing and reading keep separate stuck-sentence records</strong>,
+                        collected separately via <strong>"Stuck Sentences Only (Writing)"</strong> /
+                        <strong>"Stuck Sentences Only (Reading)"</strong> in the filter popup.
+                        Reset just the current sentence with the <strong>↺ button</strong> on the card
+                        or the <strong>R key</strong>, or reset everything from the filter popup.</span>
+                </p>
+            </div>
+            <div class="setting-group reading-info-box" id="readingDescriptionContainer">
+                <p id="readingDescription" class="setting-hint no-margin">
+                    <span class="lang-kr">💡 <strong>사용 방법:</strong><br>
+                        1. 단어 파일 로드 (번호 매칭 파일)<br>
+                        2. 모드 선택 (독해/영작)<br>
+                        3. 생각 시간 &amp; 답보는 시간 설정<br>
+                        4. 시작 버튼 클릭<br>
+                        ⌨️ 생각 시간/답보는 시간을 <strong>0으로 설정하면 수동모드</strong>가 돼요 —
+                        자동으로 안 넘어가고, <strong>Enter</strong> 키(또는 카드 안 수동 답보기 버튼)를
+                        누를 때마다 문제→답→다음 문장으로 진행돼요.</span><span class="lang-en">💡 <strong>How to use:</strong><br>
+                        1. Load word file (numbered matching file)<br>
+                        2. Select mode (Reading/Writing)<br>
+                        3. Set think time &amp; answer view time<br>
+                        4. Click Start<br>
+                        ⌨️ Setting think time/answer view time to <strong>0 enables manual mode</strong> —
+                        nothing advances automatically; press <strong>Enter</strong> (or the manual
+                        answer button on the card) each time to move from question → answer → next.</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 메뉴 팝업 -->
+    <div class="popup-overlay" id="menuPopup" data-overlay-close="menuPopup">
+        <div class="popup" role="dialog" aria-modal="true" aria-labelledby="titleMenu" tabindex="-1">
+            <div class="popup-header">
+                <div class="popup-title" id="titleMenu">⚙️ <span class="lang-kr">메뉴</span><span class="lang-en">Menu</span></div>
+                <button class="popup-close" aria-label="닫기" data-i18n-aria="close" data-close-popup="menuPopup">×</button>
+            </div>
+            <div class="setting-group">
+                <button class="action-btn" id="btnFileLoad" data-bind="trigger-file-input"><span class="lang-kr">📂 파일 불러오기 (자동감지)</span><span class="lang-en">📂 Load
+                        File (Auto-detect)</span></button>
+                <input type="file" id="fileInput" hidden accept=".txt,.pdf" multiple>
+                <!-- 켜면 불러온 파일을 바로 "저장된 리스트"로도 저장한다(js/data_unified.js의 파일 입력 핸들러).
+                     여러 파일을 한 번에 골라 리스트로 쌓아둘 때 파일마다 저장 버튼을 누르지 않아도 된다. -->
+                <label class="autosave-label">
+                    <input type="checkbox" id="autoSaveListChk" class="set-check-18-fixed">
+                    <span><span class="lang-kr">불러온 뒤 리스트로 자동 저장 (여러 파일 선택 가능)</span><span
+                            class="lang-en">Auto-save as list after loading (multi-select OK)</span></span>
+                </label>
+
+                <button class="action-btn btn-teal" id="btnSaveCurrentList"
+                    data-bind="save-current-list"><span class="lang-kr">📌 현재 리스트 저장</span><span class="lang-en">📌
+                        Save Current List</span></button>
+
+                <div id="savedListsContainer" class="saved-lists-box">
+                    <!-- renderSavedListsUI()가 이 안을 채운다. 저장된 리스트가 없으면 빈 채로 둠. -->
+                </div>
+                <div id="refListsContainer" class="ref-lists-box">
+                    <!-- 참고자료(검색·예문 보기 전용 대용량 자료) 목록 — js/ref_import_ui.js의 renderRefListsUI()가 채운다. -->
+                </div>
+
+                <button class="action-btn btn-pdf-load" id="btnPdfLoad"
+                    data-bind="trigger-pdf-input"><span class="lang-kr">📄 PDF 로드</span><span class="lang-en">📄 Load
+                        PDF</span></button>
+
+                <!-- 🎨 UI 테마 — 버튼은 js/theme.js의 UI_THEMES에서 그린다(테마를 늘려도 이 마크업은 그대로). -->
+                <div class="ui-theme-section">
+                    <div class="setting-label space-bottom-4" id="uiThemeLabel">
+                        <span class="lang-kr">🎨 UI 테마</span><span class="lang-en">🎨 UI Theme</span>
+                    </div>
+                    <div class="ui-theme-choices" id="uiThemeChoices" role="group" aria-labelledby="uiThemeLabel"></div>
+                </div>
+
+                <!-- 🗂️ 전체 백업/복원 —단어장·회화 대본·저장된 리스트·학습기록·앱 설정까지
+                     이 기기에 저장된 모든 데이터를 파일 하나로 통째로 백업/복원한다. -->
+                <div class="backup-section">
+                    <div class="setting-label space-bottom-4">
+                        <span class="lang-kr">전체 백업 · 기기 이동 시 사용</span><span class="lang-en">Full Backup · Use when switching devices</span>
+                    </div>
+                    <button class="action-btn btn-backup" id="btnBackupAll" data-bind="backup-all-data"><span
+                            class="lang-kr">💾 전체 백업 (파일로 저장)</span><span class="lang-en">💾 Back Up
+                            Everything (Save as File)</span></button>
+                    <!-- 참고자료가 있을 때만 보인다(js/backup_refs.js). 기본은 해제 — 참고자료는 원본 파일로 다시 불러올 수 있고 용량이 커서 평소 백업엔 빼 둔다. -->
+                    <label id="backupIncludeRefsRow" class="backup-refs-label" style="display:none;">
+                        <input type="checkbox" id="backupIncludeRefs" class="set-check-20">
+                        <span><span id="backupIncludeRefsLabel"><span class="lang-kr">참고자료 포함</span><span class="lang-en">Include reference data</span></span><span id="backupIncludeRefsInfo" role="status"></span></span>
+                    </label>
+                    <div id="backupTargetInfo" class="setting-hint backup-target-info"></div>
+                    <button class="action-btn btn-restore" id="btnRestoreAll"
+                        data-bind="trigger-restore-input"><span class="lang-kr">📥 백업 파일로 복원</span><span class="lang-en">📥
+                            Restore from Backup File</span></button>
+                    <div class="backup-remind-row">
+                        <label for="backupRemindSelect"><span class="lang-kr">백업 알림</span><span class="lang-en">Backup reminder</span></label>
+                        <select id="backupRemindSelect" data-change="setBackupRemindDays" class="backup-remind-select">
+                            <option value="1">1</option>
+                            <option value="3">3</option>
+                            <option value="7">7</option>
+                            <option value="14">14</option>
+                            <option value="0">0</option>
+                        </select>
+                    </div>
+                    <input type="file" id="restoreInput" hidden accept=".json,.gz,.ndjson">
+                    <div id="storageProtectStatus" role="status" class="setting-hint space-top-6"></div>
+                    <div id="storageUsageLine" role="status" class="setting-hint space-top-4"></div>
+                    <button type="button" id="btnStorageCheck" class="option-btn menu-small-btn"><span class="lang-kr">🩺 저장소 점검</span><span class="lang-en">🩺 Storage check</span></button>
+                    <button type="button" id="btnDataManage" class="option-btn menu-small-btn"><span class="lang-kr">🧹 데이터 관리·초기화</span><span class="lang-en">🧹 Manage / reset data</span></button>
+                    <div class="setting-hint space-top-6">
+                        <span class="lang-kr">⚠️ 복원하면 이 기기의 기존 데이터가 백업 시점 내용으로 완전히 대체됩니다.</span><span
+                            class="lang-en">⚠️ Restoring completely replaces this device's current data with the backup's contents.</span>
+                    </div>
+                </div>
+
+                <!-- 데이터 출처 표기 — Tatoeba 문장(CC BY 2.0 FR)은 출처 표기가 의무다. 문장 파일은 사용자가
+                     직접 불러오는 자료지만, 앱을 쓰는 곳에서 항상 보이도록 메뉴에 둔다.
+                     한자 정보의 KANJIDIC2/Unihan 출처는 한자 팝업(plugins/kanji/kanji_core.js)에 따로 있다. -->
+                <div class="credit-box">
+                    <span class="lang-kr">중국어 병음 예외 문장 출처: <a href="https://tatoeba.org" target="_blank" rel="noopener noreferrer" class="credit-link">Tatoeba</a> (CC BY 2.0 FR)</span><span
+                        class="lang-en">Chinese pinyin exception sentences: <a href="https://tatoeba.org" target="_blank" rel="noopener noreferrer" class="credit-link">Tatoeba</a> (CC BY 2.0 FR)</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 통계 모달 -->
+    <div class="modal" id="statsModal">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="titleStatsModal" tabindex="-1">
+            <div class="modal-header">
+                <div class="modal-title" id="titleStatsModal">📊 <span class="lang-kr">학습 통계</span><span class="lang-en">Learning
+                        Stats</span></div>
+                <button class="popup-close" aria-label="닫기" data-i18n-aria="close" data-close-modal="statsModal">×</button>
+            </div>
+            <div class="stats-tabs" role="tablist" id="statsTabs"></div>
+            <div class="stats-page" data-page="summary">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="statToday">0</div>
+                    <div class="stat-label" id="labelStatToday"><span class="lang-kr">오늘 공부</span><span
+                            class="lang-en">Today</span></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statWeek">0</div>
+                    <div class="stat-label" id="labelStatWeek"><span class="lang-kr">이번 주</span><span
+                            class="lang-en">This Week</span></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statMemRate">0%</div>
+                    <!-- SRS를 끄면 안정권이 생기지 않아 외웠음 비율로 바꿔 보여준다(js/render_stats.js updateStats). -->
+                    <div class="stat-label" id="labelStatMemRate"><span id="labelStatSafeRate"><span class="lang-kr">안정권 비율</span><span
+                            class="lang-en">Safe Rate</span></span><span id="labelStatMemorizedRate" style="display: none;"><span
+                            class="lang-kr">외웠음 비율</span><span class="lang-en">Memorized Rate</span></span></div>
+                </div>
+                <div class="stat-card stat-card-link" id="statQuizCard" role="button" tabindex="0">
+                    <div class="stat-value" id="statQuizRate">0%</div>
+                    <div class="stat-label" id="labelStatQuizRate"><span class="lang-kr">퀴즈 정답률 ›</span><span
+                            class="lang-en">Quiz Score ›</span></div>
+                    <!-- 기준 꼬리표: 퀴즈 기록 탭(끝까지 푼 일반 판)과 숫자가 다른 이유. js/render_stats.js updateStats 집계와 맞춰 둔다. -->
+                    <div class="stat-sub"><span class="lang-kr">최근 30일 · 모든 리스트 · 모든 판</span><span
+                            class="lang-en">Last 30 days · all lists · all runs</span></div>
+                </div>
+            </div>
+            <button class="action-btn space-top-12" id="btnShowReport" data-bind="show-report-modal">
+                <span class="lang-kr">📋 마지막 퀴즈 리포트 보기</span><span class="lang-en">📋 View Last Quiz Report</span>
+            </button>
+            </div>
+            <!-- 요약 외 탭은 js/stats_pages.js가 이 상자에 그린다. -->
+            <div class="stats-page" data-page="dynamic" id="statsDynamicPage" hidden></div>
+        </div>
+    </div>
+
+    <!-- 리포트 모달 -->
+    <div class="modal" id="reportModal">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="titleReportModal" tabindex="-1">
+            <div class="modal-header">
+                <div class="modal-title" id="titleReportModal">📋 <span class="lang-kr">퀴즈 리포트</span><span class="lang-en">Quiz Report</span>
+                </div>
+                <button class="popup-close" aria-label="닫기" data-i18n-aria="close" data-bind="close-modal" data-modal="reportModal">×</button>
+            </div>
+            <div id="reportContent"></div>
+        </div>
+    </div>
+
+
+    <!-- 📱 풀스크린 캡슐 바: 위에서부터 모드 바(모드 아이콘), 세부 메뉴 바(⚙), 컨트롤 바. 모두 같은 크기이고
+         자동으로 사라지지 않는다 — 카드를 길게 누르거나 ⌄(접기)를 누르면 접힌다(js/fullscreen_modebar.js). -->
+    <div id="fsStack" class="fs-stack">
+    <div id="fsModeBar" class="fs-bar fs-modebar hidden" aria-hidden="true">
+        <button class="fs-modebtn" data-mode="study" data-bind="fs-select-mode"><span class="lang-kr">단어</span><span
+                class="lang-en">Study</span></button>
+        <button class="fs-modebtn" data-mode="quiz" data-bind="fs-select-mode"><span class="lang-kr">퀴즈</span><span
+                class="lang-en">Quiz</span></button>
+        <button class="fs-modebtn" data-mode="dialog" data-bind="fs-select-mode"><span class="lang-kr">회화</span><span
+                class="lang-en">Dialog</span></button>
+        <button class="fs-modebtn" data-mode="srs" data-bind="fs-select-mode"><span class="lang-kr">SRS</span><span
+                class="lang-en">SRS</span></button>
+    </div>
+    <div id="fsSubBar" class="fs-bar fs-subbar hidden" aria-hidden="true"></div>
+    <div id="fsControlBar" class="fs-bar fs-controlbar hidden" aria-hidden="true">
+        <button class="fs-ctl" data-bind="prev-word" aria-label="이전 단어" data-i18n-aria="ariaPrevWord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="fs-ctl" id="fsPlayBtn" data-bind="toggle-play-pause" aria-label="재생/일시정지" data-i18n-aria="ariaPlayPause">▶</button>
+        <button class="fs-ctl" data-bind="next-word" aria-label="다음 단어" data-i18n-aria="ariaNextWord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <span class="fs-sep" aria-hidden="true"></span>
+        <button class="fs-ctl" id="fsModeToggle" aria-label="모드 바꾸기" data-i18n-aria="ariaFsMode" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></button>
+        <button class="fs-ctl" id="fsSettingsBtn" aria-label="세부 메뉴" data-i18n-aria="ariaFsSettings" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></button>
+        <button class="fs-ctl" id="fsMinimizeBtn" aria-label="바 접기" data-i18n-aria="ariaFsMinimize"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    </div>
+    </div>
+
+    <!-- 공통 (플랫폼 파일보다 먼저 로드되어야 함 — 순서 변경 금지) -->
+    <script src="core/js/util_common.js"></script>
+    <script src="core/js/storage_keys.js"></script>
+    <script src="core/js/storage_common.js"></script>
+    <script src="core/js/tab_guard_common.js"></script>
+    <script src="core/js/list_tools_common.js"></script>
+    <script src="core/js/zip_common.js"></script>
+    <script src="core/js/storage_health_common.js"></script>
+    <script src="core/js/data_manage_common.js"></script>
+    <script src="core/js/backup_stream_common.js"></script>
+    <script src="core/js/backup_target_common.js"></script>
+    <script src="core/js/ref_store_common.js"></script>
+    <script src="core/js/ref_store_db_common.js"></script>
+    <!-- prefix 옵션은 unprefixedKeys:true와 같이 쓰면 storage_common.js의
+         모든 쓰기 경로(set/setJSON/setRaw)가 key를 그대로 쓰고 prefix를 무시하므로
+         (unprefixedKeys ? key : PREFIX + key), 이 조합에서는 프리픽스가
+         아무 효과가 없다 — 혼동을 막기 위해 넘기지 않는다. -->
+    <!-- legacyKeyFilter: 옛 localStorage에서 IndexedDB로 옮기고 원본을 지울 "이 앱의 키"만 적는다.
+         같은 출처를 다른 앱과 나눠 쓰는 환경에서 남의 데이터가 지워지지 않게 하기 위해서다
+         (core/js/storage_common.js의 _migrate 주석 참고). 이 앱이 새 localStorage 키를 만들 일은 없다 —
+         새 데이터는 App.Storage(IndexedDB)로 저장하며, 이 목록은 "예전에 localStorage에 있던 것"만 다룬다. -->
+    <!-- ⚠️ unprefixedKeys: true는 끄지 말 것. 이 앱의 저장 키는 전부 접두어 없이 들어 있다. 끄면 이전(migration)이
+         "접두어로 시작" 판정으로 바뀌어(접두어가 비어 있으니 전부 해당) 같은 출처의 남의 앱 데이터까지
+         옮기고 지운다. tests/run-storage-tests.js가 이 값이 true인지 검사한다. -->
+    <script>App.initStorage({
+        dbName: "vocabDB",
+        unprefixedKeys: true,
+        // 리스트 본문(savedList_)과 진행기록(mem_)은 시작 때 메모리에 안 올리고 필요할 때 디스크에서 읽는다
+        // (core/js/storage_common.js의 hot/cold 설명 참고). 이 두 접두어를 읽는 코드는 App.Data의 *Async 입구를 거친다.
+        coldPrefixes: ['savedList_', 'mem_'],
+        legacyKeyFilter: {
+            keys: ['appSettings', 'srsEnabled', 'totalQuizHistory', 'studyLog', 'uiLang', 'studyLang', 'darkMode',
+                'ttsSkipParen', 'hideParenDisplay', 'safeStreakThreshold', 'safeTotalThreshold',
+                'autoSaveList', 'searchBookmarks', 'ws_pdfbox_fitpage'],
+            prefixes: ['mem_', 'savedList_', 'selectedVoice_', 'ws_']
+        }
+    });</script>
+    <script src="core/js/i18n_data_common.js"></script>
+    <script src="core/js/pos_stamp_common.js"></script>
+    <script src="core/js/text_clean_common.js"></script>
+    <script src="core/js/dict_bubble_common.js"></script>
+    <script src="core/js/i18n_common.js"></script>
+    <script src="core/js/study_lang_detect_common.js"></script>
+    <script src="core/js/data_validator_common.js"></script>
+    <script src="core/js/data_parser_common.js"></script>
+    <script src="core/js/srs_common.js"></script>
+    <script src="core/js/quiz_pool_common.js"></script>
+    <script src="core/js/study_pool_common.js"></script>
+    <script src="core/js/vocab_search_common.js"></script>
+    <script src="core/js/search_bookmark_common.js"></script>
+    <script src="core/js/header_message_common.js"></script>
+    <script src="core/js/backup_reminder_common.js"></script>
+    <script src="core/js/quiz_judge_common.js"></script>
+    <script src="core/js/dialog_timing_common.js"></script>
+    <!-- quiz_engine_common.js: 로드 시점에는 App.Quiz 이름 공간만 만들고 나머지는 호출 시점에 실행되므로
+         기본 core 묶음에 둔다. -->
+    <script src="core/js/quiz_distractors_common.js"></script>
+    <script src="core/js/quiz_record_common.js"></script>
+    <script src="core/js/split_round_common.js"></script>
+    <script src="core/js/quiz_engine_common.js"></script>
+    <script src="core/js/tts_segment_common.js"></script>
+
+    <script src="js/dom_helpers.js"></script>
+
+    <!-- 플랫폼별 i18n 적용 -->
+    <script src="js/mobile_i18n_apply.js"></script>
+    <script>App.I18N.registerApply(App.I18N.updateUILanguage);</script>
+    <script>App.I18N.init();</script>
+
+    <!-- Mobile 플랫폼 파일 -->
+    <script src="js/engine.js"></script>
+    <script src="js/app_state.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/paren_toggle.js"></script>
+    <script src="js/viewport_keyboard.js"></script>
+    <script src="js/ui_dialog.js"></script>
+    <script src="js/tts_voices.js"></script>
+    <script src="js/ui_render.js"></script>
+    <script src="js/quiz_render.js"></script>
+    <script src="js/ui_handlers.js"></script>
+    <script src="js/wake_lock.js"></script>
+    <script src="js/tab_guard_ui.js"></script>
+    <script src="js/ref_import_ui.js"></script>
+    <script src="js/backup_refs.js"></script>
+    <script src="js/backup_target_ui.js"></script>
+    <script src="js/storage_health_ui.js"></script>
+    <script src="js/data_manage_ui.js"></script>
+    <script src="js/ui_keyboard.js"></script>
+    <script src="js/ui_bindings.js"></script>
+    <script src="js/data_storage.js"></script>
+    <script src="js/data_unified.js"></script>
+    <script src="js/backup_restore.js"></script>
+    <script src="js/render_stats.js"></script>
+    <script src="js/stats_pages.js"></script>
+    <script src="js/dialog_review.js"></script>
+    <script src="js/dict_bubble.js"></script>
+    <script src="js/report_modal.js"></script>
+    <script src="js/vocab_search_ui.js"></script>
+    <script src="js/tts_playback.js"></script>
+    <script src="js/reading_playback.js"></script>
+<!-- loopEnabled()/ensurePair()는 dialog_controls.js의 runShadowing() 내부
+         로컬 함수다. -->
+    <script src="js/dialog_flow.js"></script>
+    <script src="js/dialog_controls.js"></script>
+    <script src="js/fullscreen_modebar.js"></script>
+    <script src="js/back_guard.js"></script>
+    <script src="js/shadow_loop_fab.js"></script>
+    <script src="js/engine_run.js"></script>
+    <script src="js/engine_nav.js"></script>
+
+    <script src="js/print_options.js"></script>
+    <script src="js/test_print.js"></script>
+    <script src="js/dialog_print.js"></script>
+    <script src="js/passage_print.js"></script>
+    <script src="core/js/pdf_text_reader.js"></script>
+    <script src="core/js/pdf_table_extract.js"></script>
+    <script src="core/js/pdf_script_extract.js"></script>
+    <script src="core/js/pdf_box_select_common.js"></script>
+    <script src="core/js/pdf_loader.js"></script>
+    <script src="js/pdf_viewer.js"></script>
+    <script src="js/pdf_box_select.js"></script>
+    <script src="js/pdf_import.js"></script>
+
+    <!-- ✅ IndexedDB 프리로드 완료 후 초기화 확인 -->
+    <!--
+      ⚠️ 복원 관련 버그는 세 지점을 함께 볼 것: js/settings_restore_mobile.js의 _reapplySettings()가 다크모드/UI언어/
+      학습언어/학습기록 복원이 실제로 성공하는 지점이고, I18N.init()(core/js/i18n_common.js)과 js/theme.js의 동기 복원은
+      Storage.ready(IndexedDB 최초 로드) 이전에 실행되어 캐시가 비어 대개 실패하는 조기 폴백일 뿐이다.
+      여기가 정상인데 화면에 반영이 안 됐다면 위 두 곳이 아니라 이 함수나 그 호출 시점을 의심할 것.
+    -->
+    <script src="js/settings_persist.js"></script>
+    <script src="js/settings_restore_mobile.js"></script>
+
+    <!-- 선택 플러그인: 한자(부수·음훈독) 정보 — plugins/kanji 폴더가 있을 때만 그 기능이 붙는다.
+         폴더를 지우면(이 줄들은 그대로 둬도 됨: data-optional은 파일이 없어도 무시되고, 단일 파일
+         빌드도 건너뛴다) 앱 본체는 한자 기능 없이 그대로 동작한다.
+         순서 유지: 부수표 → 데이터 → 조회(검색 등록) → 화면. 본체 스크립트가 다 로드된 뒤에 온다. -->
+    <script src="plugins/kanji/kanji_radicals.js" data-optional></script>
+    <script src="plugins/kanji/kanji_data_ja.js" data-optional></script>
+    <script src="plugins/kanji/kanji_data_zh.js" data-optional></script>
+    <script src="plugins/kanji/kanji_ko_ja.js" data-optional></script>
+    <script src="plugins/kanji/kanji_ko_zh.js" data-optional></script>
+    <script src="plugins/kanji/kanji_senses_zh.js" data-optional></script>
+    <script src="plugins/kanji/kanji_core.js" data-optional></script>
+    <script src="plugins/kanji/kanji_ui.js" data-optional></script>
+
+    <!-- 선택 플러그인: 영어 단어 발음기호(IPA) — plugins/ipa 폴더가 있을 때만 붙는다(지워도 본체는 그대로).
+         순서 유지: 사전 데이터 → 보충 → 조회 → 화면. -->
+    <script src="plugins/ipa/ipa_data_en.js" data-optional></script>
+    <script src="plugins/ipa/ipa_extra_en.js" data-optional></script>
+    <script src="plugins/ipa/ipa_core.js" data-optional></script>
+    <script src="plugins/ipa/ipa_ui.js" data-optional></script>
+
+    <!-- 선택 플러그인: 중국어 한어병음 — plugins/pinyin 폴더가 있을 때만 붙는다(지워도 본체는 그대로).
+         순서 유지: 사전 데이터 → 예외 표 → 변환 → 단어 탭 → 화면. -->
+    <script src="plugins/pinyin/pinyin_data_zh.js" data-optional></script>
+    <script src="plugins/pinyin/pinyin_exceptions_zh.js" data-optional></script>
+    <script src="plugins/pinyin/pinyin_words_zh.js" data-optional></script>
+    <script src="plugins/pinyin/pinyin_core.js" data-optional></script>
+    <script src="plugins/pinyin/pinyin_tapwords_zh.js" data-optional></script>
+    <script src="plugins/pinyin/pinyin_tap.js" data-optional></script>
+    <script src="plugins/pinyin/pinyin_ui.js" data-optional></script>
+
+</body>
+
+</html>

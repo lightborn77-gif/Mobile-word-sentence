@@ -1,0 +1,181 @@
+/* 프로페셔널 테마(라이트+다크). 남색 프레임(바탕·헤더·탭·컨트롤·하단 바) 위에 흰 카드·팝업이 올라가는 구성. 클래식 CSS는 그대로 두고 변수·모양만 덮어쓴다.
+   강조색을 바꾸면 --accent-rgb·--accent-shadow-rgb도 같은 색 채널로 바꿔야 그림자·칩이 따라온다.
+   색 변수(--bg-*, --text-*)는 "카드·팝업 면" 기준이다. 남색 프레임 위에 직접 얹히는 영역은 아래 --pro-* 로 따로 두고,
+   그 영역 안에서만 --text-*·--bg-*를 다시 풀어(밝은 글자·어두운 칩) 기존 규칙이 그대로 읽히게 한다. */
+:root[data-ui-theme="professional"] {
+    --bg-primary:    #102747;
+    --bg-secondary:  #ffffff;
+    --bg-tertiary:   #f4f7fb;
+    --bg-hover:      #e8eef7;
+    --bg-card:       #eef2f8;
+    --text-primary:   #111827;
+    --text-secondary: #4b5563;
+    --text-muted:     #656f7e;
+    --border-color:   #d9e2ef;
+    --border-color-2: #c7d3e4;
+    --accent-color:   #0863f7;
+    --accent-2:       #0863f7;
+    --accent-light:   #e7f0ff;
+    --accent-rgb: 8, 99, 247;
+    --accent-shadow-rgb: 8, 99, 247;
+    --shadow: rgba(11, 30, 56, 0.1);
+    --shadow-md: 0 6px 20px rgba(2, 10, 24, 0.28);
+    --indigo-glow: 0 0 0 3px rgba(8, 99, 247, 0.2);
+    /* 회화 카드 문장색은 js/render_stats.js가 <html>에서 읽어(body 아님) 다크에서도 라이트 값이 나온다.
+       흰 카드(라이트)·어두운 남색 카드(다크) 양쪽에서 큰 글씨 대비 3:1 이상인 중간 톤으로 둔다. */
+    --color-dialog-a: #3b82f6;
+    --ui-ipa-stop: #c2410c; /* 밝은 면 위 작은 글자 대비(클래식 #e8590c은 약 3.6:1) */
+    --color-dialog-b: #5b8def;
+    /* 프레임 영역 전용(색 변수가 아니라 이 테마 안에서만 쓴다). */
+    --pro-frame:  #102747;
+    --pro-header: #0b1e38;
+    --pro-chip:   #16315a;
+    --pro-line:   #2c4b78;
+    --pro-ink:    #f8fafc;
+    --pro-ink-2:  #c3cfe2;
+    --pro-ink-3:  #93a8c6;
+    --pro-link:   #6aa5ff;
+}
+
+/* 모양 토큰은 색 변수를 참조하는 것이 있어 body에서도 다시 푼다(다크 값이 따라오게). */
+:root[data-ui-theme="professional"],
+:root[data-ui-theme="professional"] body {
+    --ui-header-bg: var(--pro-header);
+    --ui-header-border: var(--pro-line);
+    --ui-header-shadow: none;
+    --ui-card-radius: 16px;
+    --ui-card-border: var(--border-color);
+    --ui-card-shadow: 0 8px 24px rgba(2, 10, 24, 0.28);
+    --ui-button-radius: 9px;
+    --ui-tab-radius: 9px;
+    --ui-chip-radius: 10px;
+    --ui-nav-shadow: none;
+    --ui-progress-height: 4px;
+    --ui-progress-bg: var(--border-color);
+    --ui-progress-fill: var(--accent-color);
+    --ui-focus-ring: var(--pro-link);
+    --ui-quiz-btn-shadow: 0 1px 3px rgba(11, 30, 56, 0.12);
+}
+
+/* 기능 구분용 버튼 고유색은 주 동작=강조 파랑, 보조 동작=남색으로 모은다. 구분은 글자·아이콘이 이미 한다. */
+:root[data-ui-theme="professional"] {
+    --btn-info: var(--accent-color);
+    --btn-info-dark: #0653d1;
+    --btn-ok: #0653d1;
+    --btn-teal: #1e3a5f;
+    --btn-dark: #1e3a5f;
+    --btn-purple: #1e3a5f;
+    --btn-purple-dark: #1e3a5f;
+    --btn-orange: #1e3a5f;
+}
+
+/* 프레임 영역: 남색 바탕 위라 밝은 글자·어두운 칩으로 다시 푼다. 안쪽 요소(.icon-btn·.mode-btn·.control-chip·.nav-btn)는 기존 규칙 그대로. */
+:root[data-ui-theme="professional"] :is(.header, .mode-selector, .control-bar, .bottom-nav) {
+    --text-primary:   var(--pro-ink);
+    --text-secondary: var(--pro-ink-2);
+    --text-muted:     var(--pro-ink-3);
+    --border-color:   var(--pro-line);
+    --border-color-2: var(--pro-line);
+    --bg-secondary:   var(--pro-chip);
+    --bg-tertiary:    var(--pro-chip);
+    --bg-card:        var(--pro-chip);
+    --bg-hover:       var(--pro-line);
+    --accent-light:   rgba(106, 165, 255, 0.22);
+}
+
+:root[data-ui-theme="professional"] .header-title::before { background: var(--pro-link); border-radius: 50%; }
+
+/* 모드 탭: 남색 막대 안의 분할 탭, 선택된 탭만 파란 채움. */
+:root[data-ui-theme="professional"] .mode-selector {
+    margin: 8px 14px;
+    padding: 3px;
+    gap: 2px;
+    border: 1px solid var(--pro-line);
+    border-radius: 12px;
+    background: var(--pro-chip);
+}
+:root[data-ui-theme="professional"] .mode-btn {
+    background: transparent;
+    border-color: transparent;
+}
+:root[data-ui-theme="professional"] .mode-btn.active {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+    box-shadow: none;
+}
+
+/* 컨트롤 바: 프레임과 같은 남색, 칩은 한 단계 밝은 남색. 주 동작(TTS·시작)은 파란 채움. */
+:root[data-ui-theme="professional"] .control-bar {
+    background: var(--pro-frame);
+    border-bottom-color: var(--pro-line);
+}
+:root[data-ui-theme="professional"] .control-chip.primary { box-shadow: none; }
+
+/* 하단 바는 헤더와 같은 짙은 남색. */
+:root[data-ui-theme="professional"] .bottom-nav {
+    background: var(--pro-header);
+    border-top-color: var(--pro-line);
+}
+:root[data-ui-theme="professional"] #playPauseBtn {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+    color: var(--on-accent);
+}
+
+:root[data-ui-theme="professional"] .action-btn { box-shadow: none; border-radius: 10px; }
+:root[data-ui-theme="professional"] .study-fullscreen-btn { box-shadow: 0 2px 8px rgba(2, 10, 24, 0.4); }
+
+/* ===== 다크 =====
+   body.dark-mode가 body에 직접 색 변수를 선언하므로 body.dark-mode 위에서 덮어쓴다.
+   더 깊은 남색 프레임 위에 한 단계 밝은 남색 카드. 헤더는 프레임보다 한 단계 더 어둡다(상태바 #050b16). */
+:root[data-ui-theme="professional"] body.dark-mode {
+    --bg-primary:    #08101f;
+    --bg-secondary:  #12203a;
+    --bg-tertiary:   #0f1a2f;
+    --bg-hover:      #1a2c4d;
+    --bg-card:       #172846;
+    --text-primary:   #eaf0fa;
+    --text-secondary: #a9b8d0;
+    --text-muted:     #7f90ab;
+    --border-color:   #22344f;
+    --border-color-2: #2f4668;
+    --accent-color:   #0866ff;
+    --accent-2:       #6aa5ff;
+    --accent-light:   rgba(8, 102, 255, 0.2);
+    --accent-rgb: 8, 102, 255;
+    --accent-shadow-rgb: 8, 102, 255;
+    --shadow: rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.45);
+    --color-dialog-a: #6aa5ff;
+    --color-dialog-b: #93bcff;
+    --ui-quiz-btn-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    --ui-card-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    --btn-info: var(--accent-color);
+    --btn-info-dark: #0653d1;
+    --btn-ok: #0653d1;
+    --btn-teal: #2b4a78;
+    --btn-dark: #2b4a78;
+    --btn-purple: #2b4a78;
+    --btn-purple-dark: #2b4a78;
+    --btn-orange: #2b4a78;
+    --pro-frame:  #08101f;
+    --pro-header: #050b16;
+    --pro-chip:   #101c33;
+    --pro-line:   #22344f;
+}
+:root[data-ui-theme="professional"] body.dark-mode .control-chip.primary { color: var(--on-accent); }
+/* 숫자 입력칸은 배경을 안 칠해 브라우저 기본 흰색이다. 어두운 바탕에서만 튀므로 다크에서 칠한다. */
+:root[data-ui-theme="professional"] body.dark-mode .ox-custom-input {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color-2);
+    border-radius: 8px;
+}
+
+/* 다크에서 강조색 글자(북마크 제목 숫자·켜진 통계 칩·SRS 마스터 라벨·한자 팝업 버튼)는 채움색이 아니라 밝은 쪽 --accent-2로 읽는다. 채움색은 흰 글자 대비에 맞춰 둬서 어두운 바탕 위 글자로는 약하다. */
+:root[data-ui-theme="professional"] body.dark-mode .vocab-bm-title b,
+:root[data-ui-theme="professional"] body.dark-mode .stats-chip[aria-pressed="true"],
+:root[data-ui-theme="professional"] body.dark-mode .srs-master-label,
+:root[data-ui-theme="professional"] body.dark-mode .kanji-scope button.on,
+:root[data-ui-theme="professional"] body.dark-mode .kanji-chip-more,
+:root[data-ui-theme="professional"] body.dark-mode .kanji-back { color: var(--accent-2); }

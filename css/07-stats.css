@@ -1,0 +1,273 @@
+/* 통계 화면과 리포트 행. 파일 순서가 곧 캐스케이드 순서라 index.html의 link 순서를 바꾸지 말 것. */
+/* ============================================================
+   Stats
+   ============================================================ */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+    margin: 12px 0;
+}
+.stat-card {
+    background: var(--bg-tertiary);
+    padding: 13px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid var(--border-color);
+}
+.stat-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--accent-color);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: -0.5px;
+}
+.stat-label {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 2px;
+    font-weight: 500;
+}
+.stat-sub {
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-top: 2px;
+    opacity: 0.8;
+}
+.stat-card-link { cursor: pointer; }
+.stat-card-link:active { background: var(--bg-secondary); }
+.stat-card-link:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 1px; }
+
+/* 통계 창 탭(js/stats_pages.js) — 폰 폭에서 탭이 넘치면 가로로 민다 */
+.stats-tabs {
+    position: relative;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    white-space: nowrap;
+    margin-bottom: 10px;
+    /* 밀어서 보는 줄이라 스크롤바는 탭 밑에 어정쩡하게 붙을 뿐이다 — 숨기고 잘린 탭이 밀 수 있다는 단서가 된다. */
+    scrollbar-width: none;
+}
+.stats-tabs::-webkit-scrollbar { display: none; }
+.stats-tab {
+    flex: 0 0 auto;
+    padding: 6px 12px;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-tertiary);
+    color: var(--text-muted);
+    font-size: 13px;
+    cursor: pointer;
+}
+.stats-tab[aria-selected="true"] {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+    color: var(--on-accent);
+}
+.stats-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+.stats-chip {
+    padding: 4px 10px;
+    border-radius: 14px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-tertiary);
+    color: var(--text-muted);
+    font-size: 12px;
+    cursor: pointer;
+}
+.stats-chip[aria-pressed="true"] {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+    font-weight: 600;
+}
+.stats-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin: 6px 0 10px;
+}
+.stats-table th,
+.stats-table td {
+    border: 1px solid var(--border-color);
+    padding: 6px 4px;
+    text-align: center;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+.stats-table th {
+    background: var(--bg-tertiary);
+    color: var(--text-muted);
+    font-size: 11.5px;
+    font-weight: 500;
+}
+.stats-table th:first-child { width: 20%; }
+.stats-filters { display: flex; gap: 6px; margin-bottom: 8px; }
+.stats-select {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 5px 4px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    font-size: 12px;
+}
+.stats-table td.stats-thin { opacity: 0.55; }
+.stats-rec {
+    margin: 4px 0 8px;
+    padding: 8px;
+    border-radius: 8px;
+    background: var(--accent-light);
+    font-size: 12.5px;
+    color: var(--text-primary);
+}
+.stats-rec .stats-weak-go { margin: 6px 0 0; }
+.stats-cell-main {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--accent-color);
+}
+.stats-cell-sub {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    line-height: 1.35;
+}
+.stats-note {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+.stats-runs { margin-top: 8px; font-size: 12px; color: var(--text-primary); }
+.stats-runs summary { cursor: pointer; color: var(--text-muted); }
+.stats-runs .stats-run { padding: 5px 0; border-bottom: 1px solid var(--border-color); }
+.stats-run-sub { font-size: 10.5px; color: var(--text-muted); margin-top: 1px; }
+.stats-more {
+    width: 100%;
+    margin-top: 6px;
+    padding: 6px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-tertiary);
+    color: var(--text-muted);
+    font-size: 12px;
+    cursor: pointer;
+}
+.stats-weak-go {
+    width: 100%;
+    margin: 4px 0 8px;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid var(--accent-color);
+    background: var(--accent-color);
+    color: var(--on-accent);
+    font-weight: 600;
+    cursor: pointer;
+}
+.stats-weak-row {
+    display: flex;
+    gap: 6px;
+    align-items: baseline;
+    padding: 4px 0;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 13px;
+}
+.stats-weak-rank { width: 22px; color: var(--text-muted); font-size: 11px; flex: none; }
+.stats-weak-word { font-weight: 600; flex: none; max-width: 38%; overflow-wrap: anywhere; }
+.stats-weak-mean { flex: 1; color: var(--text-muted); overflow-wrap: anywhere; }
+.stats-weak-stat { flex: none; font-size: 11px; color: var(--text-muted); }
+
+/* 통계 "습관"·"진도·예보" 탭 */
+.stats-habit-main { font-size: 20px; font-weight: 700; color: var(--accent-color); }
+.stats-habit-nums { margin-bottom: 8px; }
+.stats-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 6px 0 10px; }
+.stats-cal-head { text-align: center; font-size: 11px; color: var(--text-muted); }
+.stats-cal-cell {
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    font-size: 11px;
+    color: var(--text-muted);
+    background: var(--bg-tertiary);
+    border: 1px solid transparent;
+}
+.stats-cal-cell.stats-cal-pad { background: transparent; }
+.stats-cal-cell.stats-lv1 { background: var(--accent-light); }
+.stats-cal-cell.stats-lv2 { background: var(--accent-2); color: var(--on-accent); }
+.stats-cal-cell.stats-lv3 { background: var(--accent-color); color: var(--on-accent); }
+.stats-cal-cell.stats-cal-today { border-color: var(--text-primary); font-weight: 700; }
+.stats-sub-title { font-size: 13px; font-weight: 600; margin: 10px 0 6px; color: var(--text-primary); }
+.stats-prog-bar { display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: var(--bg-tertiary); margin-bottom: 4px; }
+.stats-prog-seg.seg-safe { background: var(--success-color); }
+.stats-prog-seg.seg-mem { background: var(--accent-color); }
+.stats-prog-seg.seg-quiz { background: var(--accent-2); opacity: 0.45; }
+.stats-fc { display: flex; gap: 2px; align-items: stretch; margin: 4px 0 8px; }
+.stats-fc-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+.stats-fc-num { font-size: 10px; color: var(--text-muted); height: 14px; }
+.stats-fc-barwrap { width: 100%; height: 80px; display: flex; align-items: flex-end; justify-content: center; }
+.stats-fc-bar { width: 70%; min-height: 1px; border-radius: 3px 3px 0 0; background: var(--accent-color); }
+.stats-fc-day { font-size: 9.5px; color: var(--text-muted); margin-top: 2px; white-space: nowrap; }
+.stats-fc-today .stats-fc-day { color: var(--text-primary); font-weight: 700; }
+
+/* ============================================================
+   Report Row
+   ============================================================ */
+.report-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px;
+    background: var(--bg-tertiary);
+    margin-bottom: 7px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+.report-word { flex: 1; }
+.report-word-eng { font-weight: 600; margin-bottom: 2px; font-size: 14.5px; }
+.report-word-kor { font-size: 12.5px; color: var(--text-secondary); }
+
+/* 결과지 "전체보기 / 틀린것만" 토글 버튼 */
+.report-filter-btn {
+    padding: 8px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid var(--border-color-2);
+    border-radius: 20px;
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+.report-filter-btn.active {
+    background: var(--accent-color);
+    color: var(--on-accent);
+    border-color: var(--accent-color);
+}
+
+.speaker-btn {
+    width: 34px;
+    height: 34px;
+    background: var(--accent-light);
+    color: var(--accent-color);
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 10px;
+    transition: all var(--transition);
+}
+.speaker-btn:active { transform: scale(0.91); }
+body.dark-mode .speaker-btn {
+    background: rgba(var(--accent-rgb),0.15);
+    color: var(--accent-color);
+}
+

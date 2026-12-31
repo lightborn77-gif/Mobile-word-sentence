@@ -1,0 +1,147 @@
+/* 미니멀 테마(라이트). 클래식 CSS는 그대로 두고 변수·모양만 덮어쓴다. 파일 순서가 곧 캐스케이드 순서라 index.html에서 10번 뒤에 둔다.
+   강조색을 바꾸면 --accent-rgb·--accent-shadow-rgb도 같은 색 채널로 바꿔야 그림자·칩이 따라온다. 다크는 8세션. */
+:root[data-ui-theme="minimal"] {
+    --bg-primary:    #ffffff;
+    --bg-secondary:  #ffffff;
+    --bg-tertiary:   #f8fafc;
+    --bg-hover:      #f1f5f9;
+    --bg-card:       #f1f5f9;
+    --text-primary:   #111827;
+    --text-secondary: #4b5563;
+    --text-muted:     #66707f;
+    --border-color:   #e2e8f0;
+    --border-color-2: #d5dde8;
+    --accent-color:   #126dd4;
+    --accent-2:       #126dd4;
+    --accent-light:   #eaf3ff;
+    --accent-rgb: 18, 109, 212;
+    --accent-shadow-rgb: 18, 109, 212;
+    --shadow: rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --indigo-glow: 0 0 0 3px rgba(18, 109, 212, 0.18);
+    --color-dialog-a: #126dd4;
+    --ui-ipa-stop: #c2410c; /* 밝은 면 위 작은 글자 대비(클래식 #e8590c은 약 3.6:1) */
+    --color-dialog-b: #0e6fe0;
+}
+
+/* 모양 토큰은 색 변수를 참조하는 것이 있어 body에서도 다시 푼다(다크 값이 따라오게). */
+:root[data-ui-theme="minimal"],
+:root[data-ui-theme="minimal"] body {
+    --ui-header-shadow: none;
+    --ui-card-radius: 16px;
+    --ui-button-radius: 8px;
+    --ui-tab-radius: 9px;
+    --ui-chip-radius: 8px;
+    --ui-nav-shadow: none;
+    --ui-progress-height: 3px;
+    --ui-progress-fill: var(--accent-color);
+    --ui-quiz-btn-shadow: none;
+}
+
+/* 기능 구분용 버튼 고유색(주황·보라·청록)은 한 화면에 섞이면 미니멀의 절제된 톤을 깨므로, 주 동작은 강조색·보조 동작은 슬레이트로 모은다.
+   구분은 색이 아니라 글자·아이콘이 이미 한다. */
+:root[data-ui-theme="minimal"] {
+    --btn-info: var(--accent-color);
+    --btn-info-dark: #0e6fe0;
+    --btn-ok: #0e6fe0;
+    --btn-teal: #334155;
+    --btn-dark: #334155;
+    --btn-purple: #334155;
+    --btn-purple-dark: #334155;
+    --btn-orange: #334155;
+}
+
+/* 모드 탭: 테두리 하나로 묶은 분할 막대, 선택된 탭만 파란 채움. 탭 자체의 테두리·그림자는 뺀다. */
+:root[data-ui-theme="minimal"] .mode-selector {
+    margin: 8px 14px;
+    padding: 3px;
+    gap: 2px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--bg-secondary);
+}
+:root[data-ui-theme="minimal"] .mode-btn {
+    background: transparent;
+    border-color: transparent;
+}
+:root[data-ui-theme="minimal"] .mode-btn.active {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+    box-shadow: none;
+}
+
+/* 컨트롤 칩: 채움 없는 테두리 칩, 주 동작(TTS·시작)은 파란 테두리+글자. */
+:root[data-ui-theme="minimal"] .control-chip { background: var(--bg-secondary); }
+:root[data-ui-theme="minimal"] .control-chip.primary {
+    background: var(--bg-secondary);
+    color: var(--accent-color);
+    border-color: var(--accent-color);
+    box-shadow: none;
+}
+
+:root[data-ui-theme="minimal"] .header-title::before { border-radius: 50%; }
+:root[data-ui-theme="minimal"] .action-btn { box-shadow: none; border-radius: 10px; }
+:root[data-ui-theme="minimal"] .study-fullscreen-btn { box-shadow: 0 1px 4px rgba(15, 23, 42, 0.18); }
+:root[data-ui-theme="minimal"] .slider::-webkit-slider-thumb,
+:root[data-ui-theme="minimal"] .slider::-moz-range-thumb { box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25); }
+
+/* 재생 버튼: 테두리 원 대신 파란 채움 원(시안). 글자색은 on-accent라 ▶/⏸ 어느 쪽이든 읽힌다. */
+:root[data-ui-theme="minimal"] #playPauseBtn {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+    color: var(--on-accent);
+}
+
+/* ===== 다크 =====
+   body.dark-mode가 body에 직접 색 변수를 선언하므로 :root 쪽 값으로는 못 이긴다 — body.dark-mode 위에 같은 몸에서 덮어쓴다.
+   무채색 먹색 바탕 + 라이트와 같은 파랑. 밝은 면 대신 테두리로 구획한다(그림자는 어두운 바탕에서 안 보이므로 최소). */
+:root[data-ui-theme="minimal"] body.dark-mode {
+    --bg-primary:    #0e1116;
+    --bg-secondary:  #0e1116;
+    --bg-tertiary:   #141922;
+    --bg-hover:      #1b2230;
+    --bg-card:       #141922;
+    --text-primary:   #f1f5f9;
+    --text-secondary: #a6b0c0;
+    --text-muted:     #768294;
+    --border-color:   #252d3b;
+    --border-color-2: #323c4f;
+    --accent-color:   #1373e0;
+    --accent-2:       #4da3ff;
+    --accent-light:   rgba(19, 115, 224, 0.16);
+    --accent-rgb: 19, 115, 224;
+    --accent-shadow-rgb: 19, 115, 224;
+    --shadow: rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --color-dialog-a: #4da3ff;
+    --color-dialog-b: #86bfff;
+    --ui-quiz-btn-shadow: none;
+    --btn-info: var(--accent-color);
+    --btn-info-dark: #0e6fe0;
+    --btn-ok: #0e6fe0;
+    --btn-teal: #3a465a;
+    --btn-dark: #3a465a;
+    --btn-purple: #3a465a;
+    --btn-purple-dark: #3a465a;
+    --btn-orange: #3a465a;
+}
+/* 다크의 파란 윤곽 글자는 #1683ff 그대로면 어두운 바탕에서 약해 밝은 쪽 파랑으로 올린다. */
+:root[data-ui-theme="minimal"] body.dark-mode .control-chip.primary { color: var(--accent-2); border-color: var(--accent-2); }
+:root[data-ui-theme="minimal"] body.dark-mode .study-fullscreen-btn,
+:root[data-ui-theme="minimal"] body.dark-mode .slider::-webkit-slider-thumb,
+:root[data-ui-theme="minimal"] body.dark-mode .slider::-moz-range-thumb { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); }
+/* 퀴즈·라운드 설정의 숫자 입력칸은 배경을 안 칠해 브라우저 기본 흰색이다. 어두운 바탕에서만 튀므로 다크에서 칠한다(클래식 모양은 그대로). */
+:root[data-ui-theme="minimal"] body.dark-mode .ox-custom-input {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color-2);
+    border-radius: 8px;
+}
+
+/* 다크에서 강조색 글자(북마크 제목 숫자·켜진 통계 칩·SRS 마스터 라벨·한자 팝업 버튼)는 채움색이 아니라 밝은 쪽 --accent-2로 읽는다. 채움색은 흰 글자 대비에 맞춰 둬서 어두운 바탕 위 글자로는 약하다. */
+:root[data-ui-theme="minimal"] body.dark-mode .vocab-bm-title b,
+:root[data-ui-theme="minimal"] body.dark-mode .stats-chip[aria-pressed="true"],
+:root[data-ui-theme="minimal"] body.dark-mode .srs-master-label,
+:root[data-ui-theme="minimal"] body.dark-mode .kanji-scope button.on,
+:root[data-ui-theme="minimal"] body.dark-mode .kanji-chip-more,
+:root[data-ui-theme="minimal"] body.dark-mode .kanji-back { color: var(--accent-2); }

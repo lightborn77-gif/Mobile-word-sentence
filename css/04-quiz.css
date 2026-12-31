@@ -1,0 +1,252 @@
+/* 영작(타이핑)·퀴즈 보기·주관식 퀴즈 화면. 파일 순서가 곧 캐스케이드 순서라 index.html의 link 순서를 바꾸지 말 것. */
+/* ============================================================
+   ✍️ 영작모드 - 타이핑 연습
+   ============================================================ */
+.typing-practice-area {
+    width: 100%;
+    margin-top: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+}
+
+.typing-practice-input {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 64px;
+    padding: 12px 14px;
+    /* font-size는 JS(updateTypingPracticeArea)가 해석("문제란") 글자 크기 설정값으로 직접 지정한다 */
+    font-family: inherit;
+    line-height: 1.4;
+    color: var(--text-primary);
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color-2);
+    border-radius: 10px;
+    resize: vertical;
+    transition: border-color var(--transition);
+}
+.typing-practice-input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+.typing-practice-reveal-btn {
+    align-self: center;
+    padding: 10px 22px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--on-accent);
+    background: var(--accent-color);
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: opacity var(--transition), transform 0.1s;
+}
+.typing-practice-reveal-btn:active {
+    transform: scale(0.97);
+    opacity: 0.85;
+}
+
+.typing-practice-original {
+    flex: 1;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    /* font-size는 JS(updateTypingPracticeArea)가 원문 글자 크기 설정값으로 직접 지정한다 */
+    line-height: 1.4;
+    color: var(--text-primary);
+    background: var(--bg-tertiary);
+    border: 1px dashed var(--accent-color);
+    border-radius: 10px;
+    text-align: center;
+    word-break: keep-all;
+}
+
+.typing-practice-original-row {
+    width: 100%;
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+}
+
+.typing-practice-replay-btn {
+    flex-shrink: 0;
+    width: 48px;
+    font-size: 20px;
+    color: var(--accent-color);
+    background: var(--bg-tertiary);
+    border: 1px dashed var(--accent-color);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.12s, background var(--transition);
+}
+.typing-practice-replay-btn:active {
+    transform: scale(0.92);
+    background: var(--border-color-2);
+}
+/* 재생 중 짧게 펄스 표시 (JS가 .playing 클래스를 토글) */
+.typing-practice-replay-btn.playing {
+    animation: typingReplayPulse 0.5s ease;
+}
+@keyframes typingReplayPulse {
+    0% { transform: scale(1); }
+    30% { transform: scale(1.18); }
+    100% { transform: scale(1); }
+}
+
+/* ============================================================
+   Quiz Options
+   ============================================================ */
+.quiz-options {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 9px;
+    width: 100%;
+    margin-top: 18px;
+    /* 오른쪽 아래 고정 전체화면 버튼이 마지막 보기 끝을 덮지 않게, 스크롤하면 그 위로 올릴 여백 */
+    margin-bottom: 64px;
+}
+
+.quiz-btn {
+    padding: 17px 16px;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-primary);
+    background: var(--bg-secondary);
+    border: 1.5px solid var(--border-color-2);
+    border-radius: var(--radius);
+    cursor: pointer;
+    text-align: left;
+    /* 퀴즈 선택지에 학습 언어 단어(비라틴 문자 포함)가 직접 표시되므로
+       body와 동일한 다국어 폴백 체인을 쓴다. */
+    font-family: var(--ws-font);
+    /* all로 두면 여백도 서서히 변해, fitQuestion()이 변하는 도중의 높이를 재고 보기가 화면 밖으로 밀린다. */
+    transition: background-color var(--transition), border-color var(--transition), color var(--transition), transform var(--transition);
+    line-height: 1.4;
+    box-shadow: var(--ui-quiz-btn-shadow);
+}
+/* 보기가 하단 바 아래로 밀릴 때만 붙는다(js/quiz_render.js fitQuestion) */
+.quiz-options.compact { gap: 6px; margin-top: 6px; }
+.quiz-options.compact .quiz-btn { padding: 9px 14px; line-height: 1.3; }
+body.dark-mode .quiz-btn { color: var(--text-primary) !important; box-shadow: var(--ui-quiz-btn-shadow); }
+.quiz-btn:active { transform: scale(0.98); }
+/* 정답 선택 직후 다음 문제로 넘어가기 전까지 버튼이 disabled 처리된다
+   (js/quiz_render.js markButtons의 연타 방지 참고). 선택되지 않은
+   나머지 버튼은 살짝 흐리게 표시해 "더 이상 선택할 수 없음"을 알려준다.
+   correct/wrong 클래스가 붙은 버튼은 아래 ::after의 O/X 표시가 그대로 보인다. */
+.quiz-btn:disabled {
+    cursor: default;
+    opacity: 0.6;
+}
+/* 정답/오답으로 표시된 버튼은 disabled여도 흐려지지 않고 또렷하게 유지 */
+.quiz-btn:disabled.correct,
+.quiz-btn:disabled.wrong {
+    opacity: 1;
+}
+/* 정답/오답 선택지는 배경을 채우는 대신 선택지 텍스트 바로 옆의 O/X 표시만으로 구분한다(--success-color/
+   --danger-color를 배경이 아니라 이 표시 글자에 적용). 버튼 오른쪽 끝에 고정하면(position:absolute) 화면이 넓을 때
+   텍스트와 표시가 멀어져 연결이 안 보이므로, 절대 위치 없이 텍스트 바로 뒤에 인라인으로 이어 붙인다. */
+.quiz-btn.correct,
+.quiz-btn.wrong {
+    font-weight: 700;
+}
+.quiz-btn.correct::after,
+.quiz-btn.wrong::after {
+    margin-left: 8px;
+    font-size: 18px;
+    font-weight: 800;
+    font-family: 'Outfit', -apple-system, sans-serif;
+}
+.quiz-btn.correct::after {
+    content: 'O';
+    color: var(--success-color);
+}
+.quiz-btn.wrong::after {
+    content: 'X';
+    color: var(--danger-color);
+}
+
+/* ============================================================
+   주관식(직접 입력) 퀴즈 — #quizOpt 안에 선택지 버튼 대신 그려진다
+   (화면은 js/quiz_render.js renderTyping, 채점은 core/js/quiz_engine_common.js _submitTyped)
+   font-size 16px 이상: iOS가 그보다 작은 입력칸에 포커스하면 화면을 확대해 버린다.
+   ============================================================ */
+.quiz-typing {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+.quiz-typed-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px 16px;
+    font-size: 18px;
+    font-family: inherit;
+    color: var(--text-primary);
+    background: var(--bg-tertiary);
+    border: 1.5px solid var(--border-color-2);
+    border-radius: var(--radius);
+    transition: border-color var(--transition);
+}
+.quiz-typed-input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+.quiz-typed-input:disabled {
+    opacity: 0.7;
+}
+.quiz-typed-actions {
+    display: flex;
+    gap: 9px;
+}
+.quiz-typed-btn {
+    flex: 1;
+    padding: 14px 12px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: inherit;
+    color: var(--text-primary);
+    background: var(--bg-secondary);
+    border: 1.5px solid var(--border-color-2);
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+.quiz-typed-btn.primary {
+    color: var(--on-accent);
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+}
+.quiz-typed-btn:active { transform: scale(0.98); }
+/* 키보드로 고른 버튼이 어느 쪽인지 또렷이 보이게(← → / Tab으로 오갈 때) */
+.quiz-typed-btn:focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 2px;
+}
+/* 키보드 안내는 마우스/키보드가 있는 환경에서만 — 터치 전용 기기에선 숨긴다 */
+.quiz-typed-keyhint {
+    display: none;
+    font-size: 12px;
+    opacity: 0.6;
+    text-align: center;
+}
+@media (hover: hover) and (pointer: fine) {
+    .quiz-typed-keyhint { display: block; }
+}
+.quiz-typed-feedback {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.quiz-typed-result {
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--text-primary);
+    word-break: break-word;
+}
+.quiz-typed-result span { opacity: 0.7; margin-right: 4px; }
+.quiz-typed-result.ok { font-size: 20px; font-weight: 700; color: var(--success-color); }
+.quiz-typed-result.wrong b { color: var(--danger-color); }
+.quiz-typed-result.answer b { color: var(--success-color); }
+.quiz-typed-result.all { font-size: 14px; opacity: 0.85; }
+

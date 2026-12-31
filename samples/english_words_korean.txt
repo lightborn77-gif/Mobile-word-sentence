@@ -1,0 +1,99 @@
+1. borrow
+1. 빌리다
+1. .
+1. Can I borrow your umbrella?>우산 좀 빌려도 될까요?
+
+2. carry
+2. 나르다, 들고 가다
+2. .
+2. She carried the box upstairs.>그녀는 상자를 위층으로 날랐다.
+
+3. choose
+3. 고르다, 선택하다
+3. .
+3. Choose any color you like.>마음에 드는 색을 아무거나 고르세요.
+
+4. delay
+4. 미루다, 늦추다
+4. .
+4. Rain delayed the picnic.>비 때문에 소풍이 늦춰졌다.
+
+5. explain
+5. 설명하다
+5. .
+5. He explained the rules slowly.>그는 규칙을 천천히 설명했다.
+
+6. repair
+6. 고치다, 수리하다
+6. .
+6. My uncle repairs old bicycles.>삼촌은 낡은 자전거를 고친다.
+
+7. bridge
+7. 다리
+7. .
+7. The bridge is made of stone.>그 다리는 돌로 만들어졌다.
+
+8. habit
+8. 습관
+8. .
+8. Reading at night is my habit.>밤에 책을 읽는 것이 내 습관이다.
+
+9. neighbor
+9. 이웃
+9. .
+9. Our neighbor has two cats.>우리 이웃은 고양이를 두 마리 키운다.
+
+10. pocket
+10. 주머니
+10. .
+10. The key was in my pocket.>열쇠는 내 주머니에 있었다.
+
+11. weather
+11. 날씨
+11. .
+11. The weather changed quickly.>날씨가 빠르게 변했다.
+
+12. journey
+12. 여행, 여정
+12. .
+12. The journey took three days.>그 여행은 사흘이 걸렸다.
+
+13. empty
+13. 텅 빈
+13. .
+13. The classroom was empty.>교실은 텅 비어 있었다.
+
+14. gentle
+14. 온화한, 부드러운
+14. .
+14. She has a gentle voice.>그녀는 목소리가 부드럽다.
+
+15. heavy
+15. 무거운
+15. .
+15. This suitcase is too heavy.>이 여행 가방은 너무 무겁다.
+
+16. narrow
+16. 좁은
+16. .
+16. We walked down a narrow street.>우리는 좁은 길을 따라 걸었다.
+
+17. quiet
+17. 조용한
+17. .
+17. The library is quiet today.>오늘은 도서관이 조용하다.
+
+18. strange
+18. 이상한
+18. .
+18. I heard a strange sound.>나는 이상한 소리를 들었다.
+
+19. almost
+19. 거의
+19. .
+19. Dinner is almost ready.>저녁 준비가 거의 다 됐다.
+
+20. suddenly
+20. 갑자기
+20. .
+20. The lights suddenly went out.>갑자기 불이 나갔다.

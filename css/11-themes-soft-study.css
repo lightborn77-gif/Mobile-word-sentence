@@ -1,0 +1,150 @@
+/* 소프트 스터디 테마(라이트+다크). 아이보리 종이 바탕에 올리브·세이지. 클래식 CSS는 그대로 두고 변수·모양만 덮어쓴다.
+   강조색을 바꾸면 --accent-rgb·--accent-shadow-rgb도 같은 색 채널로 바꿔야 그림자·칩이 따라온다.
+   강조색은 시안(#748e50)보다 살짝 짙게 잡았다 — 흰 글자 대비가 3.7:1이라 작은 굵은 글씨(탭·버튼)가 모자랐다. */
+:root[data-ui-theme="soft-study"] {
+    --bg-primary:    #faf9f0;
+    --bg-secondary:  #faf9f0;
+    --bg-tertiary:   #f1f2e6;
+    --bg-hover:      #e9ecdc;
+    --bg-card:       #f1f2e6;
+    --text-primary:   #20251b;
+    --text-secondary: #4e5842;
+    --text-muted:     #6a705f;
+    --border-color:   #dde2d0;
+    --border-color-2: #cdd4bd;
+    --accent-color:   #5b723c;
+    --accent-2:       #5b723c;
+    --accent-light:   #e8eed9;
+    --accent-rgb: 91, 114, 60;
+    --accent-shadow-rgb: 91, 114, 60;
+    --shadow: rgba(60, 70, 40, 0.06);
+    --shadow-md: 0 1px 3px rgba(60, 70, 40, 0.08);
+    --indigo-glow: 0 0 0 3px rgba(91, 114, 60, 0.2);
+    /* 회화 카드 문장색은 js/render_stats.js가 <html>에서 읽어(body 아님) 다크에서도 라이트 값이 나온다. 그래서 라이트·다크 바탕 모두에서 큰 글씨 대비 3:1 이상인 중간 톤으로 둔다. */
+    --color-dialog-a: #5b723c;
+    --ui-ipa-stop: #c2410c; /* 밝은 면 위 작은 글자 대비(클래식 #e8590c은 약 3.6:1) */
+    --color-dialog-b: #6b8a47;
+}
+
+:root[data-ui-theme="soft-study"],
+:root[data-ui-theme="soft-study"] body {
+    --ui-header-shadow: none;
+    --ui-card-radius: 20px;
+    --ui-button-radius: 10px;
+    --ui-tab-radius: 10px;
+    --ui-chip-radius: 12px;
+    --ui-nav-shadow: none;
+    --ui-progress-height: 5px;
+    --ui-progress-fill: var(--accent-color);
+    --ui-quiz-btn-shadow: none;
+}
+
+/* 기능 구분용 버튼 고유색은 한 화면에 섞이면 부드러운 톤을 깨므로 주 동작=올리브, 보조 동작=짙은 이끼색으로 모은다.
+   구분은 색이 아니라 글자·아이콘이 이미 한다. */
+:root[data-ui-theme="soft-study"] {
+    --btn-info: var(--accent-color);
+    --btn-info-dark: #4f6a30;
+    --btn-ok: #4f6a30;
+    --btn-teal: #56663f;
+    --btn-dark: #56663f;
+    --btn-purple: #56663f;
+    --btn-purple-dark: #56663f;
+    --btn-orange: #56663f;
+}
+
+/* 모드 탭: 아이보리 바탕 분할 막대, 선택된 탭만 올리브 채움. */
+:root[data-ui-theme="soft-study"] .mode-selector {
+    margin: 8px 14px;
+    padding: 3px;
+    gap: 2px;
+    border: 1px solid var(--border-color);
+    border-radius: 13px;
+    background: var(--bg-tertiary);
+}
+:root[data-ui-theme="soft-study"] .mode-btn {
+    background: transparent;
+    border-color: transparent;
+}
+:root[data-ui-theme="soft-study"] .mode-btn.active {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+    box-shadow: none;
+}
+
+/* 컨트롤 칩: 보조 영역 색(세이지)으로 채운 칩, 주 동작은 올리브 테두리+글자. */
+:root[data-ui-theme="soft-study"] .control-chip { background: var(--bg-tertiary); }
+:root[data-ui-theme="soft-study"] .control-chip.primary {
+    background: var(--bg-secondary);
+    color: var(--accent-color);
+    border-color: var(--accent-color);
+    box-shadow: none;
+}
+
+/* 제목은 강조색 계열의 짙은 올리브로 종이책 제목 느낌. */
+:root[data-ui-theme="soft-study"] .header-title { color: #3f5a24; }
+:root[data-ui-theme="soft-study"] .header-title::before { border-radius: 50%; }
+:root[data-ui-theme="soft-study"] .action-btn { box-shadow: none; border-radius: 12px; }
+:root[data-ui-theme="soft-study"] .study-fullscreen-btn { box-shadow: 0 1px 4px rgba(60, 70, 40, 0.2); }
+:root[data-ui-theme="soft-study"] .slider::-webkit-slider-thumb,
+:root[data-ui-theme="soft-study"] .slider::-moz-range-thumb { box-shadow: 0 1px 3px rgba(60, 70, 40, 0.3); }
+
+/* 재생 버튼: 올리브 채움 원(시안). 글자색은 on-accent라 ▶/⏸ 어느 쪽이든 읽힌다. */
+:root[data-ui-theme="soft-study"] #playPauseBtn {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+    color: var(--on-accent);
+}
+
+/* ===== 다크 =====
+   body.dark-mode가 body에 직접 색 변수를 선언하므로 body.dark-mode 위에서 덮어쓴다.
+   초록 기운이 도는 먹색 바탕 + 이끼색 강조. 헤더는 바탕과 같은 색(상태바 #181b14). */
+:root[data-ui-theme="soft-study"] body.dark-mode {
+    --bg-primary:    #181b14;
+    --bg-secondary:  #181b14;
+    --bg-tertiary:   #20251b;
+    --bg-hover:      #2a3023;
+    --bg-card:       #20251b;
+    --text-primary:   #ecefe3;
+    --text-secondary: #b7bfa7;
+    --text-muted:     #838e72;
+    --border-color:   #2e3527;
+    --border-color-2: #3d4633;
+    --accent-color:   #667e43;
+    --accent-2:       #a3bf7c;
+    --accent-light:   rgba(116, 142, 80, 0.2);
+    --accent-rgb: 102, 126, 67;
+    --accent-shadow-rgb: 102, 126, 67;
+    --shadow: rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --color-dialog-a: #a3bf7c;
+    --color-dialog-b: #c4d9a5;
+    --ui-quiz-btn-shadow: none;
+    --btn-info: var(--accent-color);
+    --btn-info-dark: #566e37;
+    --btn-ok: #566e37;
+    --btn-teal: #3f4a33;
+    --btn-dark: #3f4a33;
+    --btn-purple: #3f4a33;
+    --btn-purple-dark: #3f4a33;
+    --btn-orange: #3f4a33;
+}
+:root[data-ui-theme="soft-study"] body.dark-mode .header-title { color: var(--accent-2); }
+:root[data-ui-theme="soft-study"] body.dark-mode .control-chip.primary { color: var(--accent-2); border-color: var(--accent-2); }
+:root[data-ui-theme="soft-study"] body.dark-mode .study-fullscreen-btn,
+:root[data-ui-theme="soft-study"] body.dark-mode .slider::-webkit-slider-thumb,
+:root[data-ui-theme="soft-study"] body.dark-mode .slider::-moz-range-thumb { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); }
+/* 숫자 입력칸은 배경을 안 칠해 브라우저 기본 흰색이다. 어두운 바탕에서만 튀므로 다크에서 칠한다. */
+:root[data-ui-theme="soft-study"] body.dark-mode .ox-custom-input {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color-2);
+    border-radius: 8px;
+}
+
+/* 다크에서 강조색 글자(북마크 제목 숫자·켜진 통계 칩·SRS 마스터 라벨·한자 팝업 버튼)는 채움색이 아니라 밝은 쪽 --accent-2로 읽는다. 채움색은 흰 글자 대비에 맞춰 둬서 어두운 바탕 위 글자로는 약하다. */
+:root[data-ui-theme="soft-study"] body.dark-mode .vocab-bm-title b,
+:root[data-ui-theme="soft-study"] body.dark-mode .stats-chip[aria-pressed="true"],
+:root[data-ui-theme="soft-study"] body.dark-mode .srs-master-label,
+:root[data-ui-theme="soft-study"] body.dark-mode .kanji-scope button.on,
+:root[data-ui-theme="soft-study"] body.dark-mode .kanji-chip-more,
+:root[data-ui-theme="soft-study"] body.dark-mode .kanji-back { color: var(--accent-2); }

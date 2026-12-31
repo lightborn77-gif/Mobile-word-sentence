@@ -1,0 +1,201 @@
+/* 액션 버튼·슬라이더·전체화면 학습·전체화면 모드바. 파일 순서가 곧 캐스케이드 순서라 index.html의 link 순서를 바꾸지 말 것. */
+/* ============================================================
+   Action Button
+   ============================================================ */
+.action-btn {
+    width: 100%;
+    padding: 15px;
+    background: var(--accent-color);
+    color: var(--on-accent);
+    border: none;
+    border-radius: 12px;
+    font-size: 15.5px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 12px;
+    font-family: 'Outfit', sans-serif;
+    transition: all var(--transition);
+    box-shadow: 0 4px 14px rgba(var(--accent-shadow-rgb),0.28);
+}
+.action-btn:active { transform: scale(0.98); filter: brightness(0.94); }
+
+.text-wrong   { color: var(--danger-color);  font-weight: 700; }
+.text-correct { color: var(--success-color); font-weight: 700; }
+
+/* ============================================================
+   Slider
+   ============================================================ */
+.slider-container { margin: 12px 0; }
+.slider {
+    width: 100%;
+    height: 38px;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background: var(--bg-card);
+    outline: none;
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+}
+.slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 26px;
+    height: 26px;
+    background: var(--accent-color);
+    cursor: pointer;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(var(--accent-shadow-rgb),0.3);
+}
+/* Firefox 전용 손잡이 스타일. webkit(::-webkit-slider-thumb)만 있고 이게 없으면
+   Firefox에서 슬라이더가 브라우저 기본 모양으로 나오면서 클릭 가능 영역이 어긋나
+   드래그가 잘 안 먹는 것처럼 느껴질 수 있다(PC 데스크톱 Firefox에서 특히 체감됨). */
+.slider::-moz-range-thumb {
+    width: 26px;
+    height: 26px;
+    background: var(--accent-color);
+    cursor: pointer;
+    border-radius: 50%;
+    border: none;
+    box-shadow: 0 2px 8px rgba(var(--accent-shadow-rgb),0.3);
+}
+.slider::-moz-range-track {
+    background: transparent;
+    border: none;
+}
+.slider-value {
+    text-align: center;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--accent-color);
+    margin-top: 7px;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* ============================================================
+   Fullscreen Study
+   ============================================================ */
+.study-fullscreen-btn {
+    position: fixed;
+    bottom: calc(90px + env(safe-area-inset-bottom, 0px)); right: 14px;
+    width: 50px; height: 50px;
+    background: var(--accent-color);
+    color: var(--on-accent);
+    border: none;
+    border-radius: 50%;
+    font-size: 21px;
+    box-shadow: 0 4px 16px rgba(var(--accent-shadow-rgb),0.38);
+    cursor: pointer;
+    z-index: 99;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition);
+}
+.study-fullscreen-btn:active { transform: scale(0.9); }
+
+.shadow-loop-btn {
+    position: fixed;
+    bottom: calc(150px + env(safe-area-inset-bottom, 0px)); right: 14px;
+    width: 50px; height: 50px;
+    background: rgba(0,0,0,0.35);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 21px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    cursor: pointer;
+    z-index: 99;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    -webkit-tap-highlight-color: transparent;
+}
+.shadow-loop-btn:active { transform: scale(0.92); }
+.shadow-loop-btn.on { background: var(--accent-color); box-shadow: 0 4px 14px rgba(var(--accent-shadow-rgb),0.35); }
+
+body.study-fullscreen .header,
+body.study-fullscreen .mode-selector,
+body.study-fullscreen .control-bar,
+body.study-fullscreen .srs-off-note,
+body.study-fullscreen .bottom-nav { display: none !important; }
+body.study-fullscreen { padding-bottom: 0; }
+body.study-fullscreen .card-area { padding: 0; min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center; }
+body.study-fullscreen .flash-card { min-height: 100vh; min-height: 100dvh; border-radius: 0; border: none; }
+body.study-fullscreen .study-fullscreen-btn { bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+body.study-fullscreen .shadow-loop-btn { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+/* 폰 가로 풀스크린은 높이가 모자라 위아래 여백을 줄여 글자에 내준다. 글자 크기는 사용자 설정 그대로. */
+@media (orientation: landscape) and (max-height: 560px) {
+    body.study-fullscreen .flash-card { padding: 30px 20px 14px; }
+    body.study-fullscreen .card-info { top: 8px; }
+    body.study-fullscreen .card-word { margin-bottom: 8px; line-height: 1.2; letter-spacing: -0.5px; }
+    body.study-fullscreen .card-meaning { line-height: 1.35; }
+    body.study-fullscreen .card-extra { margin-top: 4px; }
+}
+
+/* ============================================================
+   Fullscreen Modebar
+   ============================================================ */
+/* 두 바(모드 바 / 컨트롤 바)는 폭·높이가 같은 캡슐이다. 팝업(z-index 200)보다 아래에 둬서 설정창이 바를 덮게 한다. */
+.fs-stack {
+    position: fixed;
+    left: 50%;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 150;
+    /* 끌어서 옮길 수 있게(js/fullscreen_modebar.js): 브라우저가 터치를 스크롤·확대로 가져가지 않게 막는다 */
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+.fs-stack.dragging { opacity: 0.85; }
+.fs-stack.dragging .fs-bar { box-shadow: 0 6px 20px rgba(0,0,0,0.35); }
+body:not(.study-fullscreen) .fs-stack { display: none !important; }
+.fs-bar {
+    width: 224px;
+    height: 44px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5px;
+    border-radius: 999px;
+    border: 0.5px solid rgba(255,255,255,0.18);
+    background: rgba(8,9,20,0.62);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+.fs-subbar .fs-ctl { width: 30px; height: 30px; }
+.fs-subbar .fs-ctl svg { width: 19px; height: 19px; }
+body:not(.study-fullscreen) .fs-bar { display: none !important; }
+.fs-bar.hidden { display: none !important; }
+.fs-ctl {
+    width: 34px; height: 34px; padding: 0;
+    border: none; border-radius: 50%;
+    background: transparent; color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; cursor: pointer;
+    transition: background var(--transition), transform var(--transition);
+}
+.fs-ctl svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fs-ctl:active { transform: scale(0.92); }
+#fsPlayBtn { border: 2px solid rgba(255,255,255,0.7); }
+.fs-ctl.active { background: rgba(255,255,255,0.20); }
+.fs-sep { width: 0.5px; height: 18px; background: rgba(255,255,255,0.28); }
+.fs-modebtn {
+    flex: 1; height: 34px; padding: 0;
+    border: none; border-radius: 999px;
+    background: transparent; color: rgba(255,255,255,0.78);
+    font-size: 12.5px; font-weight: 600;
+    font-family: 'Outfit', sans-serif;
+    cursor: pointer;
+    transition: background var(--transition), transform var(--transition);
+}
+.fs-modebtn:active { transform: scale(0.97); }
+.fs-modebtn.active { background: rgba(255,255,255,0.20); color: #fff; }
+

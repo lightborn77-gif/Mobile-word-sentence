@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180">
+  <!-- 홈 화면 아이콘 원본(말풍선 속 w&s). PNG 재생성: icons/apple-touch-icon.png 참고 -->
+  <rect width="180" height="180" rx="40" fill="#4f46e5"/>
+  <path d="M40 40 h100 a18 18 0 0 1 18 18 v54 a18 18 0 0 1 -18 18 h-56 l-24 22 v-22 h-20 a18 18 0 0 1 -18 -18 v-54 a18 18 0 0 1 18 -18z" fill="#fff"/>
+  <text x="90" y="100" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="46" fill="#1e1b4b">w<tspan fill="#f59e0b">&amp;</tspan>s</text>
+</svg>

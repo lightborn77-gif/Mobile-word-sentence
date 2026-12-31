@@ -1,0 +1,41 @@
+# Third-party data and software
+
+The data files below are modified (filtered, compressed or translated) versions of the originals. CC BY-SA files, including the changes made to them here, stay under CC BY-SA 4.0.
+
+| Files | Source | License |
+|---|---|---|
+| `plugins/pinyin/pinyin_data_zh.js`, `pinyin_tapwords_zh.js` | [CC-CEDICT](https://cc-cedict.org/) (published by MDBG; CEDICT © 1997, 1998 Paul Andrew Denisowski) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `plugins/kanji/kanji_data_ja.js`, and `kanji_ko_ja.js` (Korean translation of its meanings) | [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project) © Electronic Dictionary Research and Development Group, used in conformance with the [Group's licence](https://www.edrdg.org/edrdg/licence.html) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `plugins/kanji/kanji_data_zh.js`, and `kanji_ko_zh.js` (Korean translation of its meanings) | [Unicode Unihan Database](https://www.unicode.org/charts/unihan.html) © 1991-2026 Unicode, Inc. | [Unicode License](https://www.unicode.org/license.txt) |
+| Traditional forms in `kanji_data_zh.js` | [OpenCC](https://github.com/BYVoid/OpenCC) | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
+| Some Korean readings in `kanji_data_zh.js` | [libhangul](https://github.com/libhangul/libhangul) © 2005, 2006 Choe Hwanjin | BSD 3-Clause (full text at the top of the file) |
+| `plugins/ipa/ipa_data_en.js` | [CMU Pronouncing Dictionary](https://github.com/cmusphinx/cmudict) | BSD 2-Clause (below) |
+| `plugins/pinyin/pinyin_words_zh.js` | [jieba](https://github.com/fxsjy/jieba) dictionary | MIT (below) |
+| Some sentences in `plugins/pinyin/pinyin_exceptions_zh.js` | [Tatoeba](https://tatoeba.org) contributors | [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/) |
+
+Loaded from the internet, not included here: [PDF.js](https://github.com/mozilla/pdf.js) (Apache License 2.0) and fonts from [Google Fonts](https://fonts.google.com).
+
+## CMU Pronouncing Dictionary
+
+Copyright (C) 1993-2015 Carnegie Mellon University. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer. The contents of this file are deemed to be source code.
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+This work was supported in part by funding from the Defense Advanced Research Projects Agency, the Office of Naval Research and the National Science Foundation of the United States of America, and by member companies of the Carnegie Mellon Sphinx Speech Consortium. We acknowledge the contributions of many volunteers to the expansion and improvement of this dictionary.
+
+THIS SOFTWARE IS PROVIDED BY CARNEGIE MELLON UNIVERSITY "AS IS" AND ANY EXPRESSED OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL CARNEGIE MELLON UNIVERSITY NOR ITS EMPLOYEES BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+## jieba
+
+The MIT License (MIT)
+
+Copyright (c) 2013 Sun Junyi
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

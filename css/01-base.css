@@ -1,0 +1,178 @@
+/* 리셋·색 변수(라이트/다크)·기본 요소. 맨 앞 — 다크 값은 라이트 변수 뒤에 와야 덮어쓴다. 파일 순서가 곧 캐스케이드 순서라 index.html의 link 순서를 바꾸지 말 것. */
+
+/* ============================================================
+   i18n CSS 토글 방식(lang-kr/lang-en span을 body[data-ui-lang]로 골라 보인다)
+   ============================================================ */
+body[data-ui-lang="ko"] .lang-en { display: none !important; }
+body[data-ui-lang="en"] .lang-kr { display: none !important; }
+
+/* ============================================================
+   리셋
+   ============================================================ */
+*, *::before, *::after {
+    margin: 0; padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* ============================================================
+   CSS Variables — Light (Indigo/Deep Blue)
+   ============================================================ */
+:root {
+    --bg-primary:    #f1f3f8;
+    --bg-secondary:  #ffffff;
+    --bg-tertiary:   #f6f8fc;
+    --bg-hover:      #eaecf5;
+    --bg-card:       #edf0f9;
+    --text-primary:   #16182a;
+    --text-secondary: #5a5f7e;
+    --text-muted:     #9298b8;
+    --border-color:   #e2e5f0;
+    --border-color-2: #d4d8ec;
+    --accent-color:   #4f46e5;
+    --accent-2:       #6366f1;
+    --accent-light:   #eef0fe;
+    --success-color:  #059669;
+    --success-light:  #ecfdf5;
+    --danger-color:   #dc2626;
+    --danger-light:   #fef2f2;
+    --shadow: rgba(79,70,229,0.08);
+    --shadow-md: 0 4px 20px rgba(79,70,229,0.10);
+    --color-learning: #0891b2;
+    --color-wrong:    #ea580c;
+    --color-safe:     #059669;
+    --color-dialog-a: #4f46e5;
+    --color-dialog-b: #7c3aed;
+    /* 테마가 강조색을 바꿔도 따라가게 하는 채널·글자색. color-mix가 Chrome 111+라 rgba(채널)로 쓴다.
+       그림자용(accent-shadow)은 다크에서도 라이트 값이라 강조 채널(accent-rgb)과 따로 둔다. */
+    --on-accent: #fff;
+    --accent-rgb: 79, 70, 229;
+    --accent-shadow-rgb: 79, 70, 229;
+    --ui-quiz-btn-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    --ui-toast-bg: rgba(30, 32, 48, 0.92);
+    --ui-toast-text: #fff;
+    --ui-banner-warn-bg: #b45309;
+    --ui-banner-warn-text: #fff;
+    --ui-banner-warn-btn-bg: #fff;
+    --ui-banner-warn-btn-text: #7c2d12;
+    --ui-banner-danger-bg: #b91c1c;
+    --ui-banner-danger-text: #fff;
+    --ui-banner-danger-btn-bg: #fff;
+    --ui-banner-danger-btn-text: #7f1d1d;
+    /* 팝업 막·말풍선 그림자·강조 표시색. 팝업 막은 둘(일반/강한)이라 값이 둘이다. */
+    --ui-overlay-bg: rgba(8, 9, 20, 0.6);
+    --ui-overlay-bg-strong: rgba(8, 9, 20, 0.7);
+    --ui-popover-shadow: 0 8px 28px rgba(0,0,0,0.35);
+    --color-star: #f5c518;
+    --color-warn: #d97706;
+    --color-highlight: #f59e0b;
+    --color-highlight-soft: rgba(250, 204, 21, 0.14);
+    --color-highlight-strong: rgba(250, 204, 21, 0.35);
+    --color-pdf-box: #16a34a;
+    --color-pdf-box-pending: #22c55e;
+    --color-pdf-box-fill: rgba(34, 197, 94, 0.22);
+    /* 기능 구분용 버튼 고유색(flat-UI). 테마색이 아니라 버튼 종류를 구별하는 색이다. */
+    --btn-info: #3498db;
+    --btn-info-dark: #2980b9;
+    --btn-ok: #2ecc71;
+    --btn-teal: #16a085;
+    --btn-dark: #2c3e50;
+    --btn-purple: #9b59b6;
+    --btn-purple-dark: #8e44ad;
+    --btn-orange: #e67e22;
+    --space-1: 6px; --space-2: 10px; --space-3: 16px;
+    --font-s: 13px; --font-m: 16px; --font-l: 20px;
+    --radius: 14px;
+    --transition: 0.16s ease;
+    --indigo-glow: 0 0 0 3px rgba(99,102,241,0.18);
+}
+
+/* 모양 토큰(테마가 덮어쓰는 자리). 클래식 값은 02·03·05의 원래 값 그대로.
+   색 변수를 var()로 참조하므로 :root와 body 양쪽에서 선언한다 — :root에서만 풀면 다크 값(body.dark-mode)이 안 따라온다. */
+:root, body {
+    --ui-header-bg: var(--bg-secondary);
+    --ui-header-border: var(--border-color);
+    --ui-header-shadow: 0 2px 12px var(--shadow);
+    --ui-card-radius: 18px;
+    --ui-card-border: var(--border-color);
+    --ui-card-shadow: var(--shadow-md);
+    --ui-button-radius: 9px;
+    --ui-tab-radius: var(--radius);
+    --ui-chip-radius: 20px;
+    --ui-nav-shadow: 0 -4px 16px var(--shadow);
+    --ui-progress-height: 4px;
+    --ui-progress-bg: var(--bg-card);
+    --ui-progress-fill: linear-gradient(90deg, var(--accent-color), var(--accent-2));
+    --ui-focus-ring: var(--accent-color);
+}
+
+/* ============================================================
+   Dark Mode
+   ============================================================ */
+body.dark-mode, html.dark-mode {
+    --bg-primary:    #0d0e1a;
+    --bg-secondary:  #13152b;
+    --bg-tertiary:   #101220;
+    --bg-hover:      #1e2040;
+    --bg-card:       #181a35;
+    --text-primary:   #e8eaf6;
+    --text-secondary: #8b90b8;
+    --text-muted:     #565a7e;
+    --border-color:   #1e2040;
+    --border-color-2: #282c52;
+    --accent-color:   #6366f1;
+    --accent-2:       #818cf8;
+    --accent-light:   rgba(99,102,241,0.14);
+    --success-color:  #10b981;
+    --success-light:  rgba(16,185,129,0.10);
+    --danger-color:   #ef4444;
+    --danger-light:   rgba(239,68,68,0.10);
+    --shadow: rgba(0,0,0,0.3);
+    --shadow-md: 0 4px 20px rgba(0,0,0,0.45);
+    --color-learning: #22d3ee;
+    --color-wrong:    #fb923c;
+    --color-safe:     #34d399;
+    --color-dialog-a: #818cf8;
+    --color-dialog-b: #a78bfa;
+    --accent-rgb: 99, 102, 241;
+    --ui-quiz-btn-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+/* ============================================================
+   Touch targets
+   ============================================================ */
+button, .icon-btn, .nav-btn, .option-btn, .action-btn, .popup-close, .mode-btn {
+    min-height: 44px;
+}
+.icon-btn, .nav-btn { min-width: 44px; }
+
+/* ============================================================
+   Base
+   ============================================================ */
+:root {
+    /* 한자는 일본어·중국어가 같은 글자라도 자형이 달라서, 먼저 잡히는 CJK 글꼴이 곧 보이는 모양이 된다.
+       기본은 SC 먼저, 일본어 학습 중에만 JP를 앞으로 당긴다. */
+    --ws-font: 'Outfit', 'Noto Sans', 'Noto Sans SC', 'Noto Sans JP',
+        'Noto Sans Arabic', 'Noto Sans Devanagari', 'Malgun Gothic',
+        -apple-system, sans-serif;
+}
+:root[data-study-lang="ja"] {
+    --ws-font: 'Outfit', 'Noto Sans', 'Noto Sans JP', 'Noto Sans SC',
+        'Noto Sans Arabic', 'Noto Sans Devanagari', 'Malgun Gothic',
+        -apple-system, sans-serif;
+}
+
+body {
+    /* 학습 언어(en/es/fr/de/it/pt/ru/zh/ja/ar/hi)가 화면에 깨지지 않고
+       표시되도록, Outfit(라틴 전용) 뒤에 언어별 Noto Sans 계열을
+       순서대로 둔다. 러시아어(키릴)는 Noto Sans가 커버하고, 중국어/
+       일본어/아랍어/힌디어는 각각 전용 서브셋이 필요해 따로 둔다
+       (없으면 발음은 되는데 화면 글자가 시스템 폴백에만 의존해 깨질 수 있다). */
+    font-family: var(--ws-font);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)); /* 노치 기기에서 하단 바에 콘텐츠가 가려지지 않도록 */
+    transition: background-color var(--transition), color var(--transition);
+}
+
